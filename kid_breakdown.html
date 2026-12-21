@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇮🇩 Indonesian Kid-Style Easy Breakdown (7-Year-Old Method)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #152238;
+    --border: #233554;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --rose: #fb7185;
+    --purple: #c084fc;
+    --text: #f8fafc;
+    --dim: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding-bottom: 70px;
+  }
+  .hindi, .devanagari {
+    font-family: 'Noto Sans Devanagari', 'Mangal', sans-serif !important;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  .tag {
+    background: var(--rose);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Section Card */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .section-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-desc {
+    color: var(--dim);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+
+  /* Sound Blocks (Chhote Bachho Wale A, I, U, E, O) */
+  .sound-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+  }
+  .sound-box {
+    background: #0d1728;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sound-box:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    background: #172640;
+  }
+  .letter { font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .hindi-letter { font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+  .sound-hint { font-size: 0.78rem; color: var(--dim); margin-top: 4px; }
+
+  /* Letter Trap Secret Rules */
+  .trap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .trap-card {
+    background: #0d1728;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .trap-card.c-rule { border-left-color: var(--rose); }
+  .trap-card.j-rule { border-left-color: var(--green); }
+  .trap-card.g-rule { border-left-color: var(--purple); }
+
+  /* LEGO BLOCKS (Game of building sentences) */
+  .lego-arena {
+    background: #0d1525;
+    border: 2px dashed #0284c7;
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .lego-formula {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .lego-brick {
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+  }
+  .brick-blue { background: #0284c7; }
+  .brick-gold { background: #d97706; }
+  .brick-green { background: #059669; }
+
+  .lego-examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 10px;
+  }
+  .lego-item {
+    background: #152238;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .lego-item:hover {
+    border-color: var(--green);
+  }
+
+  .btn-play-mini {
+    background: #0284c7;
+    border: none;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .btn-play-mini:active { transform: scale(0.92); }
+
+  /* DLI & Book Breakdown Card */
+  .book-breakdown {
+    background: #0d1728;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 10px;
+  }
+  .pdf-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .pdf-pill {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pdf-pill:hover { background: #334155; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div>
+      <h1 style="color: var(--accent); font-size: 1.4rem;">👶 Bachho Jaisa Easy Indonesian (Breakdown)</h1>
+      <div style="color: var(--dim); font-size: 0.85rem; margin-top: 4px;">
+        Pronunciation.pdf + DLI Lesson 1 + Peace Corps Buku 1 ka sabse saral roop!
+      </div>
+    </div>
+    <span class="tag">7-8 YEAR OLD METHOD</span>
+  </header>
+
+  <!-- Level 1: 5 Magic Vowels (Swaron Ka Khel) -->
+  <div class="section-card">
+    <h2 style="color: var(--gold);">🎵 Level 1: Five Magic Sounds (पाँच जादुई स्वर)</h2>
+    <p class="section-desc">
+      English me 'A' kabhi 'ऐ' (Apple) banta hai toh kabhi 'आ'. <b>Lekin Indonesian me koi dhokha nahi!</b> Har akshar bilkul Hindi jaisa fix hota hai. Box par click karke suniye:
+    </p>
+
+    <div class="sound-grid">
+      <!-- A -->
+      <div class="sound-box" onclick="playAudio('/native-audio/syl_a.mp3')">
+        <div class="letter">A</div>
+        <div class="hindi-letter devanagari">आ</div>
+        <div class="sound-hint">आम (Aam) wala 'आ'</div>
+      </div>
+      <!-- I -->
+      <div class="sound-box" onclick="playAudio('/native-audio/syl_i.mp3')">
+        <div class="letter">I</div>
+        <div class="hindi-letter devanagari">ई</div>
+        <div class="sound-hint">इमली (Imli) wali 'ई'</div>
+      </div>
+      <!-- U -->
+      <div class="sound-box" onclick="playAudio('/native-audio/syl_u.mp3')">
+        <div class="letter">U</div>
+        <div class="hindi-letter devanagari">ऊ</div>
+        <div class="sound-hint">उल्लू (Ullu) wala 'ऊ'</div>
+      </div>
+      <!-- E -->
+      <div class="sound-box" onclick="playAudio('/native-audio/syl_e.mp3')">
+        <div class="letter">E</div>
+        <div class="hindi-letter devanagari">ए / अ</div>
+        <div class="sound-hint">Ek tara wala 'ए'</div>
+      </div>
+      <!-- O -->
+      <div class="sound-box" onclick="playAudio('/native-audio/syl_o.mp3')">
+        <div class="letter">O</div>
+        <div class="hindi-letter devanagari">ओ</div>
+        <div class="sound-hint">ओखली (Okhli) wala 'ओ'</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level 2: 3 Danger Trap Letters (3 जादुई नियम) -->
+  <div class="section-card">
+    <h2 style="color: var(--rose);">⚠️ Level 2: Sirf Yeh 3 Akshar Yaad Rakho!</h2>
+    <p class="section-desc">Bachhe hamesha in 3 aksharon me galti karte hain. Aap mat karna:</p>
+
+    <div class="trap-grid">
+      <!-- Rule C -->
+      <div class="trap-card c-rule">
+        <div>
+          <div style="font-size: 1.1rem; font-weight: 800; color: var(--rose);">1. C = हमेशा 'च' (क कभी नहीं!)</div>
+          <div style="font-size: 0.95rem; font-weight: 600; margin-top: 2px;">Coklat = <b>चोकलात</b> (Chocolate)</div>
+          <div style="font-size: 0.78rem; color: var(--dim);">English 'Cat' jaisa 'क' nahi bolna!</div>
+        </div>
+        <button class="btn-play-mini" onclick="playAudio('/native-audio/coklat.mp3')">🔊</button>
+      </div>
+
+      <!-- Rule J -->
+      <div class="trap-card j-rule">
+        <div>
+          <div style="font-size: 1.1rem; font-weight: 800; color: var(--green);">2. J = हमेशा 'ज'</div>
+          <div style="font-size: 0.95rem; font-weight: 600; margin-top: 2px;">Jalan = <b>जालान</b> (रास्ता / चलना)</div>
+          <div style="font-size: 0.78rem; color: var(--dim);">Spanish jaisa 'ह' nahi, seedha Hindi 'ज'!</div>
+        </div>
+        <button class="btn-play-mini" onclick="playAudio('/native-audio/jalan.mp3')">🔊</button>
+      </div>
+
+      <!-- Rule G -->
+      <div class="trap-card g-rule">
+        <div>
+          <div style="font-size: 1.1rem; font-weight: 800; color: var(--purple);">3. G = हमेशा 'ग' (ज कभी नहीं!)</div>
+          <div style="font-size: 0.95rem; font-weight: 600; margin-top: 2px;">Gunung = <b>गुनूंग</b> (पहाड़)</div>
+          <div style="font-size: 0.78rem; color: var(--dim);">Gym wala 'ज' nahi, Gun wala 'ग'!</div>
+        </div>
+        <button class="btn-play-mini" onclick="playAudio('/native-audio/gunung.mp3')">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level 3: LEGO Blocks Game (Sentences Jodna) -->
+  <div class="section-card">
+    <h2 style="color: var(--green);">🧱 Level 3: LEGO Blocks Method (Sentence Banana)</h2>
+    <p class="section-desc">
+      Indonesian me grammar ka koi matha-pachhi nahi hai! Jaise bachhe LEGO block jodte hain, waise hi shabdon ko aage piche jod do:
+    </p>
+
+    <div class="lego-arena">
+      <div class="lego-formula">
+        <div class="lego-brick brick-blue">
+          <span>Saya</span>
+          <span style="font-size: 0.75rem; font-weight: normal;">(मैं)</span>
+        </div>
+        <span>+</span>
+        <div class="lego-brick brick-gold">
+          <span>MAU</span>
+          <span style="font-size: 0.75rem; font-weight: normal;">(चाहिए)</span>
+        </div>
+        <span>+</span>
+        <div class="lego-brick brick-green">
+          <span>[Kuch Bhi]</span>
+          <span style="font-size: 0.75rem; font-weight: normal;">(चीज़ या काम)</span>
+        </div>
+        <span>= जादू! 🪄</span>
+      </div>
+
+      <!-- Lego Clickable Items -->
+      <div class="lego-examples">
+        <!-- 1 -->
+        <div class="lego-item" onclick="playAudio('/native-audio/lego_1.mp3')">
+          <div>
+            <div style="font-weight: 700; color: var(--accent); font-size: 1.05rem;">Saya mau makan</div>
+            <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ साया माउ माकान ]</div>
+            <div style="font-size: 0.8rem; color: var(--dim);">मुझे खाना खाना है (I want to eat)</div>
+          </div>
+          <button class="btn-play-mini">🔊</button>
+        </div>
+
+        <!-- 2 -->
+        <div class="lego-item" onclick="playAudio('/native-audio/lego_2.mp3')">
+          <div>
+            <div style="font-weight: 700; color: var(--accent); font-size: 1.05rem;">Saya mau minum</div>
+            <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ साया माउ मिनुम ]</div>
+            <div style="font-size: 0.8rem; color: var(--dim);">मुझे पीना है (I want to drink)</div>
+          </div>
+          <button class="btn-play-mini">🔊</button>
+        </div>
+
+        <!-- 3 -->
+        <div class="lego-item" onclick="playAudio('/native-audio/lego_3.mp3')">
+          <div>
+            <div style="font-weight: 700; color: var(--accent); font-size: 1.05rem;">Saya mau tidur</div>
+            <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ साया माउ तिदुर ]</div>
+            <div style="font-size: 0.8rem; color: var(--dim);">मुझे सोना है (I want to sleep)</div>
+          </div>
+          <button class="btn-play-mini">🔊</button>
+        </div>
+
+        <!-- 4 -->
+        <div class="lego-item" onclick="playAudio('/native-audio/lego_4.mp3')">
+          <div>
+            <div style="font-weight: 700; color: var(--accent); font-size: 1.05rem;">Saya mau air</div>
+            <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ साया माउ आइर ]</div>
+            <div style="font-size: 0.8rem; color: var(--dim);">मुझे पानी चाहिए (I want water)</div>
+          </div>
+          <button class="btn-play-mini">🔊</button>
+        </div>
+
+        <!-- 5 -->
+        <div class="lego-item" onclick="playAudio('/native-audio/lego_5.mp3')">
+          <div>
+            <div style="font-weight: 700; color: var(--accent); font-size: 1.05rem;">Saya mau nasi</div>
+            <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ साया माउ नासी ]</div>
+            <div style="font-size: 0.8rem; color: var(--dim);">मुझे चावल/खाना चाहिए (I want rice)</div>
+          </div>
+          <button class="btn-play-mini">🔊</button>
+        </div>
+
+        <!-- 6 -->
+        <div class="lego-item" onclick="playAudio('/native-audio/lego_6.mp3')">
+          <div>
+            <div style="font-weight: 700; color: var(--accent); font-size: 1.05rem;">Saya mau buku</div>
+            <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ साया माउ बुकु ]</div>
+            <div style="font-size: 0.8rem; color: var(--dim);">मुझे किताब चाहिए (I want a book)</div>
+          </div>
+          <button class="btn-play-mini">🔊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level 4: 1 to 5 Finger Counting (उंगलियों पर गिनती) -->
+  <div class="section-card">
+    <h2 style="color: var(--purple);">🖐️ Level 4: Ungliyon Par 1 se 5 Tak Ginti</h2>
+    <p class="section-desc">Ungli par tap karke sound suniye aur repeat kijiye:</p>
+
+    <div class="sound-grid">
+      <div class="sound-box" onclick="playAudio('/native-audio/num_1.mp3')">
+        <div style="font-size: 1.5rem;">☝️ 1</div>
+        <div class="letter" style="font-size: 1.3rem;">Satu</div>
+        <div class="hindi-letter devanagari" style="font-size: 1.1rem;">सातु</div>
+      </div>
+      <div class="sound-box" onclick="playAudio('/native-audio/num_2.mp3')">
+        <div style="font-size: 1.5rem;">✌️ 2</div>
+        <div class="letter" style="font-size: 1.3rem;">Dua</div>
+        <div class="hindi-letter devanagari" style="font-size: 1.1rem;">दुआ</div>
+      </div>
+      <div class="sound-box" onclick="playAudio('/native-audio/num_3.mp3')">
+        <div style="font-size: 1.5rem;">🤟 3</div>
+        <div class="letter" style="font-size: 1.3rem;">Tiga</div>
+        <div class="hindi-letter devanagari" style="font-size: 1.1rem;">तीगा</div>
+      </div>
+      <div class="sound-box" onclick="playAudio('/native-audio/num_4.mp3')">
+        <div style="font-size: 1.5rem;">🖖 4</div>
+        <div class="letter" style="font-size: 1.3rem;">Empat</div>
+        <div class="hindi-letter devanagari" style="font-size: 1.1rem;">अम्पात</div>
+      </div>
+      <div class="sound-box" onclick="playAudio('/native-audio/num_5.mp3')">
+        <div style="font-size: 1.5rem;">🖐️ 5</div>
+        <div class="letter" style="font-size: 1.3rem;">Lima</div>
+        <div class="hindi-letter devanagari" style="font-size: 1.1rem;">लीमा</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference Vault: Books decoded -->
+  <div class="book-breakdown">
+    <h3 style="font-size: 1.05rem; color: var(--accent); margin-bottom: 6px;">
+      📚 Heavy Books Ka "Child-Friendly" Niyod (Summary)
+    </h3>
+    <p style="font-size: 0.85rem; color: var(--dim); line-height: 1.6;">
+      Jo 40-50 pages ki moti PDF files hain (DLI M1L1, Peace Corps Buku 1, Pronunciation Guide) unka nishkarsh yeh hai ki: 
+      <b>(1) Har akshar jaisa likha hai waisa padho</b>, <b>(2) MAU se har baat bolo</b>, aur <b>(3) Kiri/Kanan se rasta poocho</b>. Agar aapko moti kitaben check karni hain, toh niche diye gaye links direct khol sakte hain:
+    </p>
+
+    <div class="pdf-links">
+      <a class="pdf-pill" href="/pdf/DLI_Course/Student_Manuals/PDFs/DLI Indonesian - M1L1.pdf" target="_blank">
+        📄 DLI M1L1 PDF
+      </a>
+      <a class="pdf-pill" href="/pdf/Peace_Corps/Peace_Corps_Buku_1.pdf" target="_blank">
+        📗 Peace Corps Buku 1 PDF
+      </a>
+      <a class="pdf-pill" href="/pdf/Hello_Indonesia/Pronunciation.pdf" target="_blank">
+        📘 Pronunciation Guide PDF
+      </a>
+      <a class="pdf-pill" href="/day1" style="border-color: var(--accent); color: var(--accent);">
+        ⚡ Back to Day 1 Master Hub
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Audio Player -->
+<audio id="breakdownPlayer" preload="auto"></audio>
+
+<script>
+const player = document.getElementById('breakdownPlayer');
+
+function playAudio(src) {
+  player.src = src;
+  player.currentTime = 0;
+  player.play().catch(e => console.log('Audio error:', e));
+}
+</script>
+
+</body>
+</html>

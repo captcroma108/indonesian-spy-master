@@ -13,6 +13,14 @@ temp_*.html
 check_*.html
 rendered_*.html
 cloudflared.exe
-DLI_Indonesian/
+DLI_Course/
+Hello_Indonesia/
 Pimsleur_Course/
 AndroidBuildTools/
+*.apk
+*.apk.idsig
+*.apkg
+scratch_*.png
+gh_pages_dom.html
+test_pimsleur_live.html
+course_30days_drawer_test.html

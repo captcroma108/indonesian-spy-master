@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇮🇩 3-Book Vault Breakdown: Exact 1-to-1 Audio Flashcard Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+Devanagari:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b12;
+    --card: #0f1726;
+    --card-border: #1e293b;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --dim: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding-bottom: 80px;
+  }
+  .hindi, .devanagari { font-family: 'Noto Sans Devanagari', 'Mangal', sans-serif !important; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Sticky Top Bar */
+  header {
+    background: #090e18;
+    border-bottom: 1px solid var(--card-border);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .spy-pill {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Book Selector Tabs */
+  .book-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .book-btn {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--dim);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .book-btn.active {
+    background: #0284c7;
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+  }
+
+  /* Flashcard Stage */
+  .card-stage {
+    background: linear-gradient(135deg, #111c30, #0c1424);
+    border: 2px solid var(--card-border);
+    border-radius: 18px;
+    padding: 30px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 340px;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: border-color 0.2s;
+  }
+  .card-stage:hover { border-color: var(--accent); }
+
+  .card-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--dim);
+  }
+  .book-source-tag {
+    background: #1e293b;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* EXACT WORD DISPLAY */
+  .word-center { margin: 20px 0; }
+  .exact-indo {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .exact-hindi {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--gold);
+    background: rgba(251, 191, 36, 0.12);
+    padding: 6px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .exact-meaning {
+    font-size: 1.15rem;
+    color: #e2e8f0;
+  }
+  .exact-hook {
+    background: #090e18;
+    border-left: 3px solid var(--emerald);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    color: var(--dim);
+    margin-top: 14px;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* Control buttons */
+  .control-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  .btn-nav {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-nav:hover { background: #334155; }
+  .btn-play-exact {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.5);
+    transition: transform 0.1s;
+  }
+  .btn-play-exact:active { transform: scale(0.95); }
+
+  /* Quick Grid View */
+  .all-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .mini-item {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .mini-item:hover { border-color: var(--accent); }
+  .mini-indo { font-weight: 700; color: var(--accent); }
+  .mini-hi { font-size: 0.9rem; color: var(--gold); }
+  .mini-en { font-size: 0.75rem; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <span style="font-size: 1.25rem;">⚡</span>
+    <h1 style="font-size: 1.1rem; color: var(--accent); font-weight: 800;">3-BOOK VAULT BREAKDOWN</h1>
+  </div>
+  <span class="spy-pill">1:1 EXACT AUDIO MATCH</span>
+</header>
+
+<div class="container">
+
+  <!-- Book Selector Tabs -->
+  <div class="book-tabs">
+    <button class="book-btn active" onclick="switchBook('pron', this)">
+      📘 1. Master Pronunciation Guide
+    </button>
+    <button class="book-btn" onclick="switchBook('dli', this)">
+      📖 2. DLI Military M1L1 Manual
+    </button>
+    <button class="book-btn" onclick="switchBook('pc', this)">
+      📗 3. Peace Corps Buku 1
+    </button>
+  </div>
+
+  <!-- Big Interactive Flashcard Stage -->
+  <div class="card-stage" id="cardStage" onclick="playAudio()">
+    <div class="card-meta">
+      <span class="book-source-tag" id="sourceTag">Pronunciation.pdf Breakdown</span>
+      <span id="counterTag">Card 1 of 6</span>
+    </div>
+
+    <div class="word-center">
+      <div class="exact-indo" id="indoWord">Selamat</div>
+      <div class="exact-hindi devanagari" id="hindiWord">[ सलामात ]</div>
+      <div class="exact-meaning" id="engWord">Safe / Peaceful / Greetings</div>
+      <div class="exact-hook" id="hookWord">
+        📌 <b>Book Note:</b> 'e' is very short; natives often pronounce it crisp like 'Slamat'.
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="control-row" onclick="event.stopPropagation()">
+      <button class="btn-nav" onclick="prevCard()">◀ Back</button>
+      <button class="btn-play-exact" onclick="playAudio()">
+        <span>🔊 Bol Kar Sunao (1:1 Exact)</span>
+      </button>
+      <button class="btn-nav" onclick="nextCard()">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- All Cards in This Section (Click any to jump) -->
+  <div style="margin-top: 10px;">
+    <div style="font-size: 0.85rem; color: var(--dim); margin-bottom: 8px;">
+      ⚡ Quick Select Grid (Kisi par bhi tap karein foran sunne ke liye):
+    </div>
+    <div class="all-cards-grid" id="quickGrid"></div>
+  </div>
+
+  <!-- Link Back -->
+  <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+    <a href="/spy" style="color: var(--accent); font-size: 0.85rem; text-decoration: none;">🕶️ Spy Desk View</a>
+    <span style="color: var(--dim);">|</span>
+    <a href="/day1" style="color: var(--accent); font-size: 0.85rem; text-decoration: none;">📖 Day 1 Master Hub</a>
+    <span style="color: var(--dim);">|</span>
+    <a href="/easy" style="color: var(--accent); font-size: 0.85rem; text-decoration: none;">👶 Bachho Jaisa View</a>
+  </div>
+
+</div>
+
+<!-- Audio Player -->
+<audio id="exactPlayer" preload="auto"></audio>
+
+<script>
+const vaultDecks = {
+  // BOOK 1: PRONUNCIATION.PDF
+  pron: [
+    {
+      indo: "Selamat",
+      hi: "सलामात",
+      en: "Safe / Peaceful (नमस्ते)",
+      hook: "Hello-Indonesia Book: 'e' bahut chhota hota hai. Isko bolte hain 'Slamat'!",
+      audio: "/native-audio/exact_selamat.mp3"
+    },
+    {
+      indo: "Cuti",
+      hi: "चुती",
+      en: "Leave / Vacation (छुट्टी)",
+      hook: "C = हमेशा 'च'! 'क' kabhi nahi bolna. Cuti = Chutti (Leave).",
+      audio: "/native-audio/exact_cuti.mp3"
+    },
+    {
+      indo: "Buku",
+      hi: "बुकु",
+      en: "Book (किताब)",
+      hook: "U = हमेशा 'ऊ'. Do baar 'U' hai toh dono jagah 'उ/ऊ' hi bolega.",
+      audio: "/native-audio/exact_buku.mp3"
+    },
+    {
+      indo: "Mau",
+      hi: "माउ",
+      en: "Want (चाहिए)",
+      hook: "Diphthong 'AU' = 'आ+उ' (Ow sound). Ek hi jhatke me 'माउ'!",
+      audio: "/native-audio/exact_mau.mp3"
+    },
+    {
+      indo: "Air",
+      hi: "आइर",
+      en: "Water (पानी)",
+      hook: "Diphthong 'AI' = 'आ+इ' (Eye sound). Air = आइर (Paani).",
+      audio: "/native-audio/exact_air.mp3"
+    }
+  ],
+
+  // BOOK 2: DLI MODULE 1 LESSON 1 MANUAL
+  dli: [
+    {
+      indo: "Apa",
+      hi: "आपा",
+      en: "What? (क्या?)",
+      hook: "DLI Table 1: Letter 'A' example. Apa = क्या?",
+      audio: "/native-audio/exact_apa.mp3"
+    },
+    {
+      indo: "Satu",
+      hi: "सातु",
+      en: "One (एक)",
+      hook: "DLI Vowel 'A' & 'U' drill: Satu = 1.",
+      audio: "/native-audio/exact_satu.mp3"
+    },
+    {
+      indo: "Bayar",
+      hi: "बायार",
+      en: "To Pay (भुगतान करना / पैसे देना)",
+      hook: "DLI Lesson 1: Market vocabulary root.",
+      audio: "/native-audio/exact_bayar.mp3"
+    },
+    {
+      indo: "Empat",
+      hi: "अम्पात",
+      en: "Four (चार)",
+      hook: "DLI Vowel 'E' drill: e unstressed hai toh 'अ' ban jata hai (अम्पात).",
+      audio: "/native-audio/exact_empat.mp3"
+    },
+    {
+      indo: "Beli",
+      hi: "बली",
+      en: "To Buy (खरीदना)",
+      hook: "DLI Core Action Word: Beli = Kharidna.",
+      audio: "/native-audio/exact_beli.mp3"
+    },
+    {
+      indo: "Sore",
+      hi: "सोरे",
+      en: "Late Afternoon / Evening (शाम)",
+      hook: "DLI End-Vowel 'E' drill: Sore = Shaam (4 se 6 PM).",
+      audio: "/native-audio/exact_sore.mp3"
+    },
+    {
+      indo: "Sate",
+      hi: "साते",
+      en: "Satay (ग्रिल्ड सीख कबाब / फ़ूड)",
+      hook: "DLI Cultural drill: Indonesian famous street food.",
+      audio: "/native-audio/exact_sate.mp3"
+    },
+    {
+      indo: "Tiga",
+      hi: "तीगा",
+      en: "Three (तीन)",
+      hook: "DLI Number Drill: Tiga = 3.",
+      audio: "/native-audio/exact_tiga.mp3"
+    },
+    {
+      indo: "Lima",
+      hi: "लीमा",
+      en: "Five (पाँच)",
+      hook: "DLI Number Drill: Lima = 5.",
+      audio: "/native-audio/exact_lima.mp3"
+    },
+    {
+      indo: "Tujuh",
+      hi: "तुजुह",
+      en: "Seven (सात)",
+      hook: "DLI 'U' Vowel: Tujuh = 7.",
+      audio: "/native-audio/exact_tujuh.mp3"
+    }
+  ],
+
+  // BOOK 3: PEACE CORPS BUKU 1 (CONVERSATIONS)
+  pc: [
+    {
+      indo: "Maaf, nama Anda siapa?",
+      hi: "माआफ़, नामा आन्दा सियापा?",
+      en: "Excuse me, what is your name? (माफ़ कीजिए, आपका नाम क्या है?)",
+      hook: "Peace Corps Lesson 1 Dialogue Line 1 (Jono)",
+      audio: "/native-audio/exact_pc_1.mp3"
+    },
+    {
+      indo: "Nama saya Daniel, dan Anda?",
+      hi: "नामा साया दानिएल, दान आन्दा?",
+      en: "My name is Daniel, and you? (मेरा नाम डेनियल है, और आपका?)",
+      hook: "Peace Corps Lesson 1 Dialogue Line 2 (Daniel)",
+      audio: "/native-audio/exact_pc_2.mp3"
+    },
+    {
+      indo: "Saya Jono. Hai Daniel, apa kabar?",
+      hi: "साया जोनो. हाइ दानिएल, आपा काबार?",
+      en: "I am Jono. Hi Daniel, how are you? (मैं जोनो हूँ। हाय डेनियल, क्या हालचाल?)",
+      hook: "Peace Corps Lesson 1 Dialogue Line 3 (Jono)",
+      audio: "/native-audio/exact_pc_3.mp3"
+    },
+    {
+      indo: "Baik-baik saja, dan Anda?",
+      hi: "बाइक-बाइक साजा, दान आन्दा?",
+      en: "Just fine, and you? (सब बढ़िया है, और आप?)",
+      hook: "Peace Corps Lesson 1 Dialogue Line 4 (Daniel)",
+      audio: "/native-audio/exact_pc_4.mp3"
+    },
+    {
+      indo: "Baik juga.",
+      hi: "बाइक जुगा.",
+      en: "Fine too. (मैं भी ठीक हूँ।)",
+      hook: "Peace Corps Lesson 1 Dialogue Line 5 (Jono)",
+      audio: "/native-audio/exact_pc_5.mp3"
+    },
+    {
+      indo: "Kenalkan, nama saya Niken.",
+      hi: "कनालकान, नामा साया निकेन.",
+      en: "Let me introduce, my name is Niken. (परिचय दें, मेरा नाम निकेन है।)",
+      hook: "Peace Corps Lesson 1 Self-Intro formula.",
+      audio: "/native-audio/exact_pc_6.mp3"
+    },
+    {
+      indo: "Saya berasal dari Indonesia.",
+      hi: "साया बरासाल दारी इंडोनेशिया.",
+      en: "I originate from Indonesia. (मैं इंडोनेशिया का मूल निवासी हूँ।)",
+      hook: "Peace Corps Lesson 1 Country origin formula.",
+      audio: "/native-audio/exact_pc_7.mp3"
+    }
+  ]
+};
+
+let currentDeckName = 'pron';
+let currentIdx = 0;
+const player = document.getElementById('exactPlayer');
+
+function switchBook(bookKey, btn) {
+  currentDeckName = bookKey;
+  currentIdx = 0;
+  document.querySelectorAll('.book-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDeck();
+  playAudio();
+}
+
+function renderDeck() {
+  const deck = vaultDecks[currentDeckName];
+  const card = deck[currentIdx];
+
+  const sourceLabels = {
+    pron: "📘 Pronunciation.pdf (Hello Indonesia)",
+    dli: "📖 DLI Military M1L1 Manual (Page 10-11)",
+    pc: "📗 Peace Corps Buku 1 (Lesson 1 Dialogue)"
+  };
+
+  document.getElementById('sourceTag').innerText = sourceLabels[currentDeckName];
+  document.getElementById('counterTag').innerText = `Card ${currentIdx + 1} of ${deck.length}`;
+  document.getElementById('indoWord').innerText = card.indo;
+  document.getElementById('hindiWord').innerText = `[ ${card.hi} ]`;
+  document.getElementById('engWord').innerText = card.en;
+  document.getElementById('hookWord').innerHTML = `📌 <b>Intel Hook:</b> ${card.hook}`;
+
+  player.src = card.audio;
+
+  // Render Grid
+  const grid = document.getElementById('quickGrid');
+  grid.innerHTML = deck.map((c, i) => `
+    <div class="mini-item" onclick="jumpToCard(${i})">
+      <div>
+        <div class="mini-indo">${c.indo}</div>
+        <div class="mini-hi devanagari">[ ${c.hi} ]</div>
+        <div class="mini-en">${c.en}</div>
+      </div>
+      <span style="font-size: 1.1rem;">🔊</span>
+    </div>
+  `).join('');
+}
+
+function jumpToCard(i) {
+  currentIdx = i;
+  renderDeck();
+  playAudio();
+}
+
+function nextCard() {
+  const deck = vaultDecks[currentDeckName];
+  currentIdx = (currentIdx + 1) % deck.length;
+  renderDeck();
+  playAudio();
+}
+
+function prevCard() {
+  const deck = vaultDecks[currentDeckName];
+  currentIdx = (currentIdx - 1 + deck.length) % deck.length;
+  renderDeck();
+  playAudio();
+}
+
+function playAudio() {
+  const deck = vaultDecks[currentDeckName];
+  player.src = deck[currentIdx].audio;
+  player.currentTime = 0;
+  player.play().catch(e => console.log('Play err:', e));
+}
+
+// Initial render
+renderDeck();
+</script>
+
+</body>
+</html>

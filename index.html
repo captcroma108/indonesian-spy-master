@@ -1049,6 +1049,92 @@
     border-color: #d0bcff !important;
   }
 
+  /* Phase 4: Progress, SRS, Audio Controls & Mission Quiz */
+  .vault-progress-bar {
+    background: #211f26;
+    border: 1px solid #36343b;
+    border-radius: 20px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .vault-progress-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 220px;
+    flex: 1;
+  }
+  .vault-progress-track {
+    height: 8px;
+    background: #141218;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #36343b;
+  }
+  .vault-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #10b981);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .vault-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-pill-sm {
+    background: #2b2930;
+    color: #e6e1e5;
+    border: 1px solid #49454f;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-pill-sm:hover { border-color: #d0bcff; color: #fff; }
+  .btn-pill-sm.active { background: #4f378b; border-color: #d0bcff; color: #fff; }
+  .audio-controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .srs-badge-btn {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid #49454f;
+    background: #1d1b20;
+    color: #cac4d0;
+    cursor: pointer;
+  }
+  .srs-badge-btn[data-status="learning"] { border-color: #fbbf24; color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+  .srs-badge-btn[data-status="mastered"] { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.12); }
+  .word-card.playing-now { border-color: #d0bcff !important; box-shadow: 0 0 0 2px rgba(208, 188, 255, 0.35); }
+  .feature-panel {
+    background: #211f26;
+    border: 1px solid #4f378b;
+    border-radius: 22px;
+    padding: 18px 20px;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .feature-panel.open { display: flex; }
+
 </style>
 </head>
 <body>
@@ -1088,6 +1174,9 @@
     </button>
     <button class="tab-btn-main" id="tabBtnPimsleur" onclick="switchPlatformSegment('pimsleur')">
       🎙️ Pimsleur Suite (6-in-1)
+    </button>
+    <button class="tab-btn-main" id="tabBtnGaul" onclick="switchPlatformSegment('gaul')">
+      🗣️ Native Casual (Gaul)
     </button>
   </div>
 </header>
@@ -1167,6 +1256,50 @@
     <div class="study-items" id="studyItemsList"></div>
   </div>
 
+  <!-- ================= PROGRESS & PRACTICE BAR ================= -->
+  <div class="vault-progress-bar" id="vaultProgressBar">
+    <div class="vault-progress-stats">
+      <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+        <span id="progressSummaryText">📊 0 / 3000 Mastered</span>
+        <span id="dayProgressText" style="color:#38bdf8;">Day: 0%</span>
+      </div>
+      <div class="vault-progress-track"><div class="vault-progress-fill" id="progressBarFill"></div></div>
+    </div>
+    <div class="vault-action-row">
+      <button class="btn-pill-sm" id="btnToggleSrs" onclick="toggleSrsPanel()">🧠 SRS Review (<span id="srsDueCount">0</span> Due)</button>
+      <button class="btn-pill-sm" id="btnToggleQuiz" onclick="toggleMissionQuiz()">🎯 Day Quiz</button>
+      <button class="btn-pill-sm" onclick="exportProgressJson()">📤 Export</button>
+      <button class="btn-pill-sm" onclick="resetProgressData()">🗑️ Reset</button>
+    </div>
+  </div>
+
+  <!-- SRS Review Panel -->
+  <div class="feature-panel" id="srsReviewPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <div style="font-weight:800; font-size:1rem; color:#d0bcff;">🧠 Spaced Repetition Review</div>
+        <div style="font-size:0.78rem; color:var(--dim);">Review due phrases or mark cards Learning / Mastered to build retention.</div>
+      </div>
+      <button class="btn-pill-sm" onclick="toggleSrsPanel(false)">✕ Close</button>
+    </div>
+    <div id="srsCardStage"></div>
+  </div>
+
+  <!-- Mission Vault Recall Quiz Panel -->
+  <div class="feature-panel" id="missionQuizPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <div style="font-weight:800; font-size:1rem; color:#38bdf8;">🎯 Mission Vault Recall Quiz <span id="missionQuizScore" style="color:#10b981; margin-left:8px;">0 / 0</span></div>
+        <div style="font-size:0.78rem; color:var(--dim);">Test recall for the current day's phrases.</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill-sm" onclick="generateMissionQuiz()">🔄 New Quiz</button>
+        <button class="btn-pill-sm" onclick="toggleMissionQuiz(false)">✕ Close</button>
+      </div>
+    </div>
+    <div id="missionQuizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+  </div>
+
   <!-- ================= WAVE SELECTOR CONTROLLER ================= -->
   <div class="wave-nav-container">
     <div class="wave-nav-top">
@@ -1174,8 +1307,13 @@
         <span>🌊 Daily 100 Phrases Navigator:</span>
         <span class="wave-badge-count" id="activeWaveLabel">Wave 1 (Phrases 1 - 20)</span>
       </div>
-      <div style="font-size: 0.78rem; color: var(--dim);">
-        Choose a 20-phrase wave or view all 100 phrases at once:
+      <div class="audio-controls-strip">
+        <span style="font-size:0.75rem; color:var(--dim); font-weight:700;">Speed:</span>
+        <button class="btn-pill-sm speed-btn" data-rate="0.75" onclick="setGlobalPlaybackRate(0.75)">0.75x</button>
+        <button class="btn-pill-sm speed-btn active" data-rate="1" onclick="setGlobalPlaybackRate(1)">1.0x</button>
+        <button class="btn-pill-sm speed-btn" data-rate="1.25" onclick="setGlobalPlaybackRate(1.25)">1.25x</button>
+        <button class="btn-pill-sm" id="btnLoopAudio" onclick="toggleLoopAudio()">🔁 Loop: Off</button>
+        <button class="btn-pill-sm" id="btnAutoPlayWave" onclick="toggleAutoPlayWave()">▶️ Auto-Play Wave</button>
       </div>
     </div>
     <div class="wave-tabs" id="waveTabsList">
@@ -1221,10 +1359,11 @@
     <div style="background:linear-gradient(135deg, #131c31, #0a1120); border:1px solid #38bdf8; border-radius:14px; padding:18px 20px; box-shadow:0 8px 30px rgba(0,0,0,0.5);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
         <span style="background:#0284c7; color:#fff; font-size:0.75rem; font-weight:800; padding:3px 12px; border-radius:12px;" id="pimBadge">PIMSLEUR AUDIO ACADEMY • LESSON 01</span>
-        <div style="display:flex; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span style="font-size:0.82rem; color:#94a3b8; font-weight:700;">Switch Lesson:</span>
           <select id="pimDayDropdown" onchange="selectPimLesson(parseInt(this.value))" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8; border-radius:6px; padding:6px 12px; font-weight:800; font-size:0.88rem; outline:none; cursor:pointer;">
           </select>
+          <button class="btn-pill-sm" id="btnPimComplete" onclick="togglePimLessonComplete()">☐ Mark Complete</button>
         </div>
       </div>
       <div style="font-size:1.35rem; font-weight:800; color:#fff;" id="pimTitleText">Lesson 1: First Encounters & Language Ability</div>
@@ -1294,11 +1433,78 @@
           <div style="font-size:1.05rem; font-weight:800; color:#10b981;">📖 Phonics Reading Lessons (Simon & Schuster Official Booklet)</div>
           <div style="font-size:0.78rem; color:#94a3b8;">36-Page Official Reading Guide & Pronunciation Phonics</div>
         </div>
-        <a href="/pdf/Study_Guides/Indonesian_Phase1_Bklt_2011.pdf" target="_blank" style="background:#059669; color:#fff; text-decoration:none; padding:8px 16px; border-radius:8px; font-weight:800; font-size:0.85rem;">Open Full PDF ↗</a>
+        <a href="Study_Guides/Indonesian_Phase1_Bklt_2011.pdf" target="_blank" rel="noopener" style="background:#059669; color:#fff; text-decoration:none; padding:8px 16px; border-radius:8px; font-weight:800; font-size:0.85rem;">Open Full PDF ↗</a>
       </div>
       <div id="pimReadingGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-top:14px;"></div>
     </div>
 
+  </div>
+
+  <!-- ================= NATIVE CASUAL (BAHASA GAUL) TRAINER ================= -->
+  <div id="gaulStage" style="display:none; flex-direction:column; gap:18px;">
+    <div style="background:linear-gradient(135deg, #211f26, #141218); border:1px solid #d0bcff; border-radius:20px; padding:18px 20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span style="background:#4f378b; color:#d0bcff; font-size:0.72rem; font-weight:800; padding:3px 12px; border-radius:999px;">SPOKEN INDONESIAN • BAHASA GAUL</span>
+          <h2 style="margin:8px 0 4px; font-size:1.35rem; color:#fff;">🗣️ Talk Like a Native (Casual Indonesian)</h2>
+          <div style="font-size:0.84rem; color:#cac4d0;">Swap stiff textbook Indonesian for real street contractions, sentence particles, and prefix drops. Tap any card to hear it spoken via Indonesian TTS.</div>
+        </div>
+        <button class="btn-pill-sm active" onclick="toggleGaulQuiz()">🎯 Formal → Native Quiz</button>
+      </div>
+    </div>
+
+    <div class="feature-panel" id="gaulQuizPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-weight:800; color:#d0bcff;">🎯 Formal → Native Converter Quiz <span id="gaulQuizScore" style="color:#10b981; margin-left:8px;">0 / 0</span></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-pill-sm" onclick="generateGaulQuiz()">🔄 New Quiz</button>
+          <button class="btn-pill-sm" onclick="toggleGaulQuiz(false)">✕ Close</button>
+        </div>
+      </div>
+      <div id="gaulQuizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn-pill-sm active" id="btnGaulMode30" onclick="switchGaulSubMode('days30')">📅 30-Day Practice (Day 1–30)</button>
+      <button class="btn-pill-sm" id="btnGaulModeRef" onclick="switchGaulSubMode('ref')">📚 Core Reference (4 Modules)</button>
+    </div>
+
+    <div id="gaul30DaySection" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="vault-progress-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn-pill-sm" onclick="stepGaulDay(-1)">◀</button>
+          <select id="gaulDayDropdown" onchange="selectGaulDay(parseInt(this.value))" style="background:#141218; color:#d0bcff; border:1px solid #4f378b; border-radius:999px; padding:7px 14px; font-weight:700; font-size:0.84rem; cursor:pointer;"></select>
+          <button class="btn-pill-sm" onclick="stepGaulDay(1)">▶</button>
+          <span id="gaul30ProgressText" style="font-size:0.8rem; color:#10b981; font-weight:700;">0 / 30 Days Practiced</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-pill-sm" id="btnGaulPlayAll" onclick="playAllGaulDayPhrases()">🔊 Play Wave (TTS)</button>
+          <button class="btn-pill-sm" id="btnGaulDayDone" onclick="toggleGaulDayComplete()">☐ Mark Day Practiced</button>
+        </div>
+      </div>
+      <div class="wave-nav-container">
+        <div class="wave-nav-top">
+          <div class="wave-heading">
+            <span>🌊 Gaul 100 Phrases Daily Navigator:</span>
+            <span class="wave-badge-count" id="activeGaulWaveLabel">Wave 1 (Phrases 1 - 20)</span>
+          </div>
+        </div>
+        <div class="wave-tabs" id="gaulWaveTabsList">
+          <button class="btn-wave active" onclick="switchGaulWave(0)">🌅 Wave 1 [1-20]</button>
+          <button class="btn-wave" onclick="switchGaulWave(1)">☀️ Wave 2 [21-40]</button>
+          <button class="btn-wave" onclick="switchGaulWave(2)">🌇 Wave 3 [41-60]</button>
+          <button class="btn-wave" onclick="switchGaulWave(3)">🌙 Wave 4 [61-80]</button>
+          <button class="btn-wave" onclick="switchGaulWave(4)">⚡ Wave 5 [81-100]</button>
+          <button class="btn-wave all-wave" onclick="switchGaulWave(-1)">👁️ View All 100 at Once</button>
+        </div>
+      </div>
+      <div id="gaulDayStage"></div>
+    </div>
+
+    <div id="gaulRefSection" style="display:none; flex-direction:column; gap:16px;">
+      <div id="gaulCategoryTabs" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      <div id="gaulCardsContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </div>
   </div>
 
 </main>
@@ -1311,6 +1517,15 @@
 <!-- Load complete 30-Day Heavy Curriculum Data -->
 <script src="curriculum_data.js"></script>
 <script>
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function toggleDrawer(open) {
   const aside = document.querySelector('aside');
   const overlay = document.getElementById('drawerOverlay');
@@ -1327,7 +1542,7 @@ function populateMobileDaySelect() {
   const sel = document.getElementById('mobileDaySelect');
   if (!sel) return;
   sel.innerHTML = comprehensive30Days.map((d, idx) => 
-    '<option value="' + idx + '"' + (idx === activeDayIdx ? ' selected' : '') + '>Day ' + d.day + ': ' + d.title.split('(')[0].trim() + '</option>'
+    '<option value="' + idx + '"' + (idx === activeDayIdx ? ' selected' : '') + '>Day ' + d.day + ': ' + escapeHtml(d.title.split('(')[0].trim()) + '</option>'
   ).join('');
 }
 
@@ -1359,15 +1574,15 @@ async function downloadAllVaultData() {
     if (!res.ok) throw new Error('Failed to load audio manifest');
     const audioList = await res.json();
 
-    const total = audioList.length + 4;
+    const total = audioList.length + 6;
     let loaded = 0;
 
     status.innerHTML = '<span>📥 Downloading native audio files: <b><span id="syncCnt">0</span> / ' + total + '</b></span>';
 
-    const cache = await caches.open('indo-vault-v3');
+    const cache = await caches.open('indo-vault-v5');
 
     // Pre-cache core assets
-    const coreAssets = ['./', 'index.html', 'curriculum_data.js', 'audio_manifest.json'];
+    const coreAssets = ['./', 'index.html', 'curriculum_data.js', 'pimsleur_suite_data.js', 'gaul_data.js', 'audio_manifest.json'];
     for (const ca of coreAssets) {
       try {
         const resp = await fetch(ca);
@@ -1407,7 +1622,7 @@ async function downloadAllVaultData() {
   } catch (err) {
     btn.innerText = '⚠️ Retry Sync';
     btn.disabled = false;
-    status.innerHTML = '<span style="color:#f43f5e;">❌ Sync failed: ' + (err.message || 'Network error') + '</span>';
+    status.innerHTML = '<span style="color:#f43f5e;">❌ Sync failed: ' + escapeHtml(err.message || 'Network error') + '</span>';
   }
 }
 
@@ -1444,14 +1659,16 @@ function renderSidebar() {
   comprehensive30Days.forEach((d, idx) => {
     if (d.phase !== currentPhase) {
       currentPhase = d.phase;
-      html += `<div class="phase-label">${currentPhase}</div>`;
+      html += `<div class="phase-label">${escapeHtml(currentPhase)}</div>`;
     }
     const totalItems = d.sectors.reduce((s, sec) => s + sec.items.length, 0);
+    const dayMastered = countDayMastered(d);
+    const pct = totalItems > 0 ? Math.round((dayMastered / totalItems) * 100) : 0;
     html += `
       <div class="day-nav-item ${idx === activeDayIdx ? 'active' : ''}" onclick="selectDay(${idx})">
         <div>
-          <div class="day-nav-title">Day ${d.day}: ${d.title.split('(')[0]}</div>
-          <div class="day-nav-sub">${totalItems} Phrases • ${d.sectors.length} Sectors</div>
+          <div class="day-nav-title">Day ${d.day}: ${escapeHtml(d.title.split('(')[0])}</div>
+          <div class="day-nav-sub">${totalItems} Phrases • ${d.sectors.length} Sectors${dayMastered > 0 ? ' • ✓ ' + pct + '%' : ''}</div>
         </div>
         <span style="font-size: 0.8rem;">${idx === activeDayIdx ? '▶' : ''}</span>
       </div>
@@ -1472,6 +1689,10 @@ function switchWave(waveIdx) {
   activeWaveIdx = waveIdx;
   updateWaveButtons();
   renderSectors();
+  renderProgressBar();
+  if (document.getElementById('missionQuizPanel')?.classList.contains('open')) {
+    generateMissionQuiz();
+  }
 }
 
 function updateWaveButtons() {
@@ -1513,21 +1734,24 @@ function renderMain() {
   // Study Materials
   const studyContainer = document.getElementById('studyItemsList');
   if (d.studyMaterial && d.studyMaterial.length > 0) {
-    studyContainer.innerHTML = d.studyMaterial.map(sm => `
+    studyContainer.innerHTML = d.studyMaterial.map(sm => {
+      const safePath = escapeHtml(String(sm.path || '').replace(/^\/pdf\//, ''));
+      return `
       <div class="study-item">
         <div class="study-name">
-          <span>📖 ${sm.name}</span>
-          <a class="study-link" href="${sm.path}" target="_blank">Open PDF ↗</a>
+          <span>📖 ${escapeHtml(sm.name)}</span>
+          <a class="study-link" href="${safePath}" target="_blank" rel="noopener">Open PDF ↗</a>
         </div>
-        <div class="study-note">${sm.note}</div>
+        <div class="study-note">${escapeHtml(sm.note)}</div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   } else {
     studyContainer.innerHTML = `
       <div class="study-item">
         <div class="study-name">
           <span>📖 Peace Corps Buku 1-3 & DLI Modules</span>
-          <a class="study-link" href="/pdf/Peace_Corps/Peace_Corps_Buku_1.pdf" target="_blank">Open PDF ↗</a>
+          <a class="study-link" href="Peace_Corps/Peace_Corps_Buku_1.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
         </div>
         <div class="study-note">Complete military & diplomatic operational curriculum.</div>
       </div>
@@ -1536,6 +1760,10 @@ function renderMain() {
 
   updateWaveButtons();
   renderSectors();
+  renderProgressBar();
+  if (document.getElementById('missionQuizPanel')?.classList.contains('open')) {
+    generateMissionQuiz();
+  }
 }
 
 function renderSectors() {
@@ -1561,27 +1789,50 @@ function renderSectors() {
   sectorsContainer.innerHTML = sectorsToShow.map((sec, sIdx) => `
     <div class="sector-block">
       <div class="sector-header">
-        <div class="sector-title">${sec.title}</div>
-        <span class="sector-count">${sec.items.length} Phrases • ${sec.source || 'Operational Sector'}</span>
+        <div class="sector-title">${escapeHtml(sec.title)}</div>
+        <span class="sector-count">${sec.items.length} Phrases • ${escapeHtml(sec.source || 'Operational Sector')}</span>
       </div>
       <div class="cards-grid">
-        ${sec.items.map(it => `
-          <div class="word-card" onclick="playCardAudio('${it.audio}')">
+        ${sec.items.map(it => {
+          const srsStatus = getPhraseSrsStatus(it.audio);
+          const srsLabel = srsStatus === 'mastered' ? '✓ Mastered' : (srsStatus === 'learning' ? '↻ Learning' : '○ New');
+          return `
+          <div class="word-card" data-audio="${escapeHtml(it.audio)}">
             <div>
-              <div class="word-indo">${it.indo}</div>
-              <div class="word-hi devanagari">[ ${it.hi} ]</div>
-              <div class="word-en">${it.en}</div>
-              <div class="word-hook">📌 ${it.hook}</div>
+              <div class="word-indo">${escapeHtml(it.indo)}</div>
+              <div class="word-hi devanagari">[ ${escapeHtml(it.hi)} ]</div>
+              <div class="word-en">${escapeHtml(it.en)}</div>
+              <div class="word-hook">📌 ${escapeHtml(it.hook)}</div>
+              <button type="button" class="srs-badge-btn" data-srs-key="${escapeHtml(it.audio)}" data-status="${srsStatus}">${srsLabel}</button>
             </div>
             <button class="btn-play-mini" style="pointer-events:none;">🔊</button>
           </div>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     </div>
   `).join('');
 }
 
-async function playCardAudio(src) {
+document.getElementById('sectorsContainer')?.addEventListener('click', (e) => {
+  const srsBtn = e.target.closest('.srs-badge-btn[data-srs-key]');
+  if (srsBtn) {
+    e.stopPropagation();
+    cyclePhraseSrs(srsBtn.getAttribute('data-srs-key'));
+    return;
+  }
+  const card = e.target.closest('.word-card[data-audio]');
+  if (card) playCardAudio(card.getAttribute('data-audio'));
+});
+
+function revokeActiveBlobUrl() {
+  if (window.activeWordAudioBlobUrl) {
+    URL.revokeObjectURL(window.activeWordAudioBlobUrl);
+    window.activeWordAudioBlobUrl = null;
+  }
+}
+
+async function playCardAudio(src, options = {}) {
   if (!src) return;
   var filename = src.split('/').pop();
   var relativeUrl = 'native_audio/' + filename;
@@ -1589,12 +1840,17 @@ async function playCardAudio(src) {
   // Use a global single audio instance or create one on the fly
   if (!window.activeWordAudio) {
     window.activeWordAudio = new Audio();
+    window.activeWordAudio.addEventListener('ended', revokeActiveBlobUrl);
+    window.activeWordAudio.addEventListener('error', revokeActiveBlobUrl);
   }
   var player = window.activeWordAudio;
+  revokeActiveBlobUrl();
+  player.playbackRate = globalPlaybackRate;
+  player.loop = Boolean(loopAudioEnabled && !options.disableLoop);
 
   try {
     if ('caches' in window) {
-      var cache = await caches.open('indo-vault-v3');
+      var cache = await caches.open('indo-vault-v5');
       var match = await cache.match(relativeUrl);
       if (!match) match = await cache.match('/' + relativeUrl);
       if (!match) match = await cache.match(src);
@@ -1602,13 +1858,15 @@ async function playCardAudio(src) {
       if (match) {
         var blob = await match.blob();
         var blobUrl = URL.createObjectURL(blob);
+        window.activeWordAudioBlobUrl = blobUrl;
         player.src = blobUrl;
         player.currentTime = 0;
+        player.playbackRate = globalPlaybackRate;
         var bp = player.play();
         if (bp !== undefined) {
           bp.catch(function(e) { console.warn('Blob audio play failed:', e); });
         }
-        return;
+        return player;
       }
     }
   } catch(err) {
@@ -1618,12 +1876,14 @@ async function playCardAudio(src) {
   // Network / relative fallback
   player.src = relativeUrl;
   player.currentTime = 0;
+  player.playbackRate = globalPlaybackRate;
   var p = player.play();
   if (p !== undefined) {
     p.catch(function(err) {
       console.warn('Audio playback error:', err);
     });
   }
+  return player;
 }
 
 function nextDay() {
@@ -1636,6 +1896,364 @@ function prevDay() {
   if (activeDayIdx > 0) {
     selectDay(activeDayIdx - 1);
   }
+}
+
+// ================= PHASE 4: PROGRESS, SRS, AUDIO CONTROLS & QUIZ =================
+const PROGRESS_STORAGE_KEY = 'indo_vault_progress_v1';
+let globalPlaybackRate = 1;
+let loopAudioEnabled = false;
+let autoPlayActive = false;
+let srsQueue = [];
+let srsIndex = 0;
+let srsRevealed = false;
+let missionQuizState = { total: 0, score: 0 };
+
+function loadProgressData() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        phrases: parsed.phrases || {},
+        pimCompleted: parsed.pimCompleted || {},
+        gaulDaysCompleted: parsed.gaulDaysCompleted || {}
+      };
+    }
+  } catch {}
+  return { phrases: {}, pimCompleted: {}, gaulDaysCompleted: {} };
+}
+
+function saveProgressData(data) {
+  localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(data));
+}
+
+function getPhraseSrsStatus(key) {
+  const data = loadProgressData();
+  return (data.phrases[key] && data.phrases[key].status) || 'new';
+}
+
+function countDayMastered(dayObj) {
+  const data = loadProgressData();
+  let count = 0;
+  dayObj.sectors.forEach(sec => {
+    sec.items.forEach(it => {
+      if (data.phrases[it.audio] && data.phrases[it.audio].status === 'mastered') count++;
+    });
+  });
+  return count;
+}
+
+function getDuePhrases() {
+  const data = loadProgressData();
+  const now = Date.now();
+  const due = [];
+  comprehensive30Days.forEach(d => {
+    d.sectors.forEach(sec => {
+      sec.items.forEach(it => {
+        const entry = data.phrases[it.audio];
+        if (entry && (entry.status === 'learning' || (entry.nextReview && entry.nextReview <= now))) {
+          due.push({ day: d.day, ...it, entry });
+        }
+      });
+    });
+  });
+  return due;
+}
+
+function renderProgressBar() {
+  const data = loadProgressData();
+  let totalAll = 0;
+  let masteredAll = 0;
+  comprehensive30Days.forEach(d => {
+    d.sectors.forEach(sec => {
+      totalAll += sec.items.length;
+      sec.items.forEach(it => {
+        if (data.phrases[it.audio] && data.phrases[it.audio].status === 'mastered') masteredAll++;
+      });
+    });
+  });
+  const curDay = comprehensive30Days[activeDayIdx];
+  const dayTotal = curDay.sectors.reduce((s, sec) => s + sec.items.length, 0);
+  const dayMastered = countDayMastered(curDay);
+  const dayPct = dayTotal > 0 ? Math.round((dayMastered / dayTotal) * 100) : 0;
+  const totalPct = totalAll > 0 ? Math.round((masteredAll / totalAll) * 100) : 0;
+
+  const summaryEl = document.getElementById('progressSummaryText');
+  const dayEl = document.getElementById('dayProgressText');
+  const fillEl = document.getElementById('progressBarFill');
+  const dueEl = document.getElementById('srsDueCount');
+  if (summaryEl) summaryEl.innerText = `📊 ${masteredAll} / ${totalAll} Mastered (${totalPct}%)`;
+  if (dayEl) dayEl.innerText = `Day ${curDay.day}: ${dayMastered}/${dayTotal} (${dayPct}%)`;
+  if (fillEl) fillEl.style.width = `${totalPct}%`;
+  if (dueEl) dueEl.innerText = String(getDuePhrases().length);
+}
+
+function cyclePhraseSrs(key) {
+  const data = loadProgressData();
+  const cur = (data.phrases[key] && data.phrases[key].status) || 'new';
+  const next = cur === 'new' ? 'learning' : (cur === 'learning' ? 'mastered' : 'new');
+  if (next === 'new') {
+    delete data.phrases[key];
+  } else {
+    const reps = ((data.phrases[key] && data.phrases[key].reps) || 0) + 1;
+    const daysAhead = next === 'learning' ? 1 : reps * 3;
+    data.phrases[key] = {
+      status: next,
+      reps,
+      nextReview: Date.now() + daysAhead * 86400000
+    };
+  }
+  saveProgressData(data);
+  renderSectors();
+  renderSidebar();
+  renderProgressBar();
+}
+
+function toggleSrsPanel(forceState) {
+  const panel = document.getElementById('srsReviewPanel');
+  const btn = document.getElementById('btnToggleSrs');
+  if (!panel) return;
+  const open = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+  panel.classList.toggle('open', open);
+  if (btn) btn.classList.toggle('active', open);
+  if (open) {
+    srsQueue = getDuePhrases();
+    if (srsQueue.length === 0) {
+      // Fallback: sample current day phrases for practice
+      const cur = comprehensive30Days[activeDayIdx];
+      srsQueue = cur.sectors.flatMap(s => s.items.map(it => ({ day: cur.day, ...it }))).slice(0, 15);
+    }
+    srsIndex = 0;
+    srsRevealed = false;
+    renderSrsCard();
+  }
+}
+
+function renderSrsCard() {
+  const stage = document.getElementById('srsCardStage');
+  if (!stage) return;
+  if (srsIndex >= srsQueue.length) {
+    stage.innerHTML = `<div style="padding:14px; background:#141218; border-radius:14px; text-align:center;">
+      <div style="font-weight:800; color:#10b981;">🎉 SRS Session Complete!</div>
+      <div style="font-size:0.82rem; color:var(--dim); margin-top:4px;">All queued cards reviewed.</div>
+    </div>`;
+    return;
+  }
+  const card = srsQueue[srsIndex];
+  stage.innerHTML = `
+    <div style="background:#141218; border:1px solid #36343b; border-radius:16px; padding:16px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--dim); margin-bottom:8px;">
+        <span>Day ${card.day} • Card ${srsIndex + 1} of ${srsQueue.length}</span>
+        <button class="btn-pill-sm" onclick="playCardAudio('${escapeHtml(card.audio)}')">🔊 Play Audio</button>
+      </div>
+      <div style="font-size:1.25rem; font-weight:800; color:#f8fafc;">${escapeHtml(card.en)}</div>
+      ${srsRevealed ? `
+        <div style="margin-top:12px; padding-top:12px; border-top:1px dashed #36343b;">
+          <div style="font-size:1.2rem; font-weight:800; color:#38bdf8;">${escapeHtml(card.indo)}</div>
+          <div class="devanagari" style="color:#cbd5e1; margin-top:4px;">[ ${escapeHtml(card.hi)} ]</div>
+          <div style="font-size:0.8rem; color:var(--dim); margin-top:6px;">📌 ${escapeHtml(card.hook)}</div>
+          <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <button class="btn-pill-sm" style="border-color:#fbbf24; color:#fbbf24;" onclick="gradeSrsCard('learning')">↻ Again (1d)</button>
+            <button class="btn-pill-sm" style="border-color:#10b981; color:#10b981;" onclick="gradeSrsCard('mastered')">✓ Mastered (3d+)</button>
+          </div>
+        </div>
+      ` : `
+        <button class="btn-pill-sm" style="margin-top:12px;" onclick="srsRevealed=true; renderSrsCard();">👁️ Reveal Indonesian</button>
+      `}
+    </div>
+  `;
+}
+
+function gradeSrsCard(status) {
+  const card = srsQueue[srsIndex];
+  if (card) {
+    const data = loadProgressData();
+    const reps = ((data.phrases[card.audio] && data.phrases[card.audio].reps) || 0) + 1;
+    const daysAhead = status === 'learning' ? 1 : reps * 3;
+    data.phrases[card.audio] = {
+      status,
+      reps,
+      nextReview: Date.now() + daysAhead * 86400000
+    };
+    saveProgressData(data);
+    renderSectors();
+    renderSidebar();
+    renderProgressBar();
+  }
+  srsIndex++;
+  srsRevealed = false;
+  renderSrsCard();
+}
+
+function setGlobalPlaybackRate(rate) {
+  globalPlaybackRate = rate;
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.getAttribute('data-rate')) === rate);
+  });
+  if (window.activeWordAudio) window.activeWordAudio.playbackRate = rate;
+  const tape = document.getElementById('tapePlayer');
+  if (tape) tape.playbackRate = rate;
+  const pim = document.getElementById('pimAudioPlayer');
+  if (pim) pim.playbackRate = rate;
+}
+
+function toggleLoopAudio() {
+  loopAudioEnabled = !loopAudioEnabled;
+  const btn = document.getElementById('btnLoopAudio');
+  if (btn) {
+    btn.classList.toggle('active', loopAudioEnabled);
+    btn.innerText = loopAudioEnabled ? '🔁 Loop: On' : '🔁 Loop: Off';
+  }
+  if (window.activeWordAudio) window.activeWordAudio.loop = loopAudioEnabled;
+}
+
+async function toggleAutoPlayWave() {
+  const btn = document.getElementById('btnAutoPlayWave');
+  if (autoPlayActive) {
+    autoPlayActive = false;
+    if (window.activeWordAudio) window.activeWordAudio.pause();
+    document.querySelectorAll('.word-card.playing-now').forEach(el => el.classList.remove('playing-now'));
+    if (btn) { btn.classList.remove('active'); btn.innerText = '▶️ Auto-Play Wave'; }
+    return;
+  }
+
+  const cards = Array.from(document.querySelectorAll('#sectorsContainer .word-card[data-audio]'));
+  if (cards.length === 0) return;
+
+  autoPlayActive = true;
+  if (btn) { btn.classList.add('active'); btn.innerText = '⏹ Stop Auto-Play'; }
+
+  for (const card of cards) {
+    if (!autoPlayActive) break;
+    document.querySelectorAll('.word-card.playing-now').forEach(el => el.classList.remove('playing-now'));
+    card.classList.add('playing-now');
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const player = await playCardAudio(card.getAttribute('data-audio'), { disableLoop: true });
+    if (player) {
+      await new Promise(resolve => {
+        const done = () => {
+          player.removeEventListener('ended', done);
+          player.removeEventListener('error', done);
+          resolve();
+        };
+        player.addEventListener('ended', done);
+        player.addEventListener('error', done);
+        setTimeout(done, 8000);
+      });
+    }
+    await new Promise(r => setTimeout(r, 350));
+  }
+
+  autoPlayActive = false;
+  document.querySelectorAll('.word-card.playing-now').forEach(el => el.classList.remove('playing-now'));
+  if (btn) { btn.classList.remove('active'); btn.innerText = '▶️ Auto-Play Wave'; }
+}
+
+function toggleMissionQuiz(forceState) {
+  const panel = document.getElementById('missionQuizPanel');
+  const btn = document.getElementById('btnToggleQuiz');
+  if (!panel) return;
+  const open = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+  panel.classList.toggle('open', open);
+  if (btn) btn.classList.toggle('active', open);
+  if (open) generateMissionQuiz();
+}
+
+function generateMissionQuiz() {
+  const listEl = document.getElementById('missionQuizList');
+  const scoreEl = document.getElementById('missionQuizScore');
+  if (!listEl) return;
+
+  const d = comprehensive30Days[activeDayIdx];
+  const pool = activeWaveIdx >= 0 && d.sectors[activeWaveIdx]
+    ? d.sectors[activeWaveIdx].items
+    : d.sectors.flatMap(s => s.items);
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(8, pool.length));
+  missionQuizState = { total: shuffled.length, score: 0 };
+  if (scoreEl) scoreEl.innerText = `0 / ${missionQuizState.total}`;
+
+  listEl.innerHTML = shuffled.map((item, idx) => {
+    const distractors = pool.filter(p => p.indo !== item.indo).sort(() => Math.random() - 0.5).slice(0, 3);
+    const options = [item, ...distractors].sort(() => Math.random() - 0.5);
+    return `
+      <div style="background:#141218; border:1px solid #36343b; border-radius:14px; padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="font-weight:800; color:#f8fafc;">${idx + 1}. ${escapeHtml(item.en)}</div>
+          <button class="btn-pill-sm" onclick="playCardAudio('${escapeHtml(item.audio)}')">🔊</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
+          ${options.map(opt => `
+            <button class="btn-pill-sm" style="text-align:left; border-radius:12px; padding:10px 12px;"
+              data-correct="${opt.indo === item.indo ? '1' : '0'}"
+              onclick="answerMissionQuiz(this)">
+              ${escapeHtml(opt.indo)} <span class="devanagari" style="color:var(--dim); font-size:0.75rem;">[${escapeHtml(opt.hi)}]</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function answerMissionQuiz(btn) {
+  const parent = btn.parentElement;
+  if (parent.getAttribute('data-answered') === '1') return;
+  parent.setAttribute('data-answered', '1');
+  const isCorrect = btn.getAttribute('data-correct') === '1';
+  if (isCorrect) {
+    missionQuizState.score++;
+    btn.style.background = '#059669';
+    btn.style.borderColor = '#10b981';
+    btn.style.color = '#fff';
+  } else {
+    btn.style.background = '#e11d48';
+    btn.style.borderColor = '#f43f5e';
+    btn.style.color = '#fff';
+    const rightBtn = parent.querySelector('[data-correct="1"]');
+    if (rightBtn) {
+      rightBtn.style.borderColor = '#10b981';
+      rightBtn.style.color = '#10b981';
+    }
+  }
+  const scoreEl = document.getElementById('missionQuizScore');
+  if (scoreEl) scoreEl.innerText = `${missionQuizState.score} / ${missionQuizState.total}`;
+}
+
+function exportProgressJson() {
+  const data = loadProgressData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'indonesian-vault-progress.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function resetProgressData() {
+  if (!confirm('Reset all phrase mastery and Pimsleur completion progress?')) return;
+  localStorage.removeItem(PROGRESS_STORAGE_KEY);
+  renderSectors();
+  renderSidebar();
+  renderProgressBar();
+  updatePimCompleteButton();
+}
+
+function togglePimLessonComplete() {
+  const data = loadProgressData();
+  const key = String(activePimDay);
+  if (data.pimCompleted[key]) delete data.pimCompleted[key];
+  else data.pimCompleted[key] = true;
+  saveProgressData(data);
+  updatePimCompleteButton();
+}
+
+function updatePimCompleteButton() {
+  const btn = document.getElementById('btnPimComplete');
+  if (!btn) return;
+  const done = Boolean(loadProgressData().pimCompleted[String(activePimDay)]);
+  btn.classList.toggle('active', done);
+  btn.innerText = done ? '✅ Lesson Completed' : '☐ Mark Complete';
 }
 
 // Initial Render
@@ -1654,4689 +2272,9 @@ if ('serviceWorker' in navigator) {
 </script>
 
 
+<script src="pimsleur_suite_data.js"></script>
+<script src="gaul_data.js"></script>
 <script>
-var pimsleurSuiteGlobal = {
-  "1": {
-    "lesson": 1,
-    "title": "First Encounters & Language Ability (पहला संपर्क और भाषा समझ)",
-    "audio": "2_5420097699322022172.mp3",
-    "dialogue": [
-      {
-        "speaker": "A (American)",
-        "en": "Excuse me, miss!",
-        "indo": "Permisi, Nona!",
-        "hi": "पेरमीसी, नोना!"
-      },
-      {
-        "speaker": "B (Indonesian)",
-        "en": "Yes, sir?",
-        "indo": "Ya, Pak?",
-        "hi": "या, पाक?"
-      },
-      {
-        "speaker": "A (American)",
-        "en": "Do you understand English?",
-        "indo": "Apakah Anda mengerti bahasa Inggris?",
-        "hi": "आपाकाह आन्दा मंगेरती बाहासा इंग्रिस?"
-      },
-      {
-        "speaker": "B (Indonesian)",
-        "en": "No, I don't understand.",
-        "indo": "Tidak, saya tidak mengerti.",
-        "hi": "तीदाक, साया तीदाक मंगेरती."
-      },
-      {
-        "speaker": "A (American)",
-        "en": "I understand a little Indonesian.",
-        "indo": "Saya mengerti sedikit bahasa Indonesia.",
-        "hi": "साया मंगेरती सेदीकीत बाहासा इंडोनेशिया."
-      },
-      {
-        "speaker": "B (Indonesian)",
-        "en": "Are you an American?",
-        "indo": "Apakah Anda orang Amerika?",
-        "hi": "आपाकाह आन्दा ओरांग अमेरीका?"
-      },
-      {
-        "speaker": "A (American)",
-        "en": "Yes, miss.",
-        "indo": "Ya, Nona.",
-        "hi": "या, नोना."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Excuse me (ध्यान आकर्षित करना)",
-        "indo": "Permisi",
-        "hi": "पेरमीसी",
-        "hook": "Permisi = Excuse me / Maaf."
-      },
-      {
-        "en": "Sir / Mr.",
-        "indo": "Pak (Bapak)",
-        "hi": "पाक (बापाक)",
-        "hook": "Pak = बड़ों और आदरणीय पुरुषों के लिए संबोधन."
-      },
-      {
-        "en": "Miss / Young lady",
-        "indo": "Nona",
-        "hi": "नोना",
-        "hook": "Nona = युवा महिला / कुंवारी लड़की."
-      },
-      {
-        "en": "Do you understand?",
-        "indo": "Apakah Anda mengerti?",
-        "hi": "आपाकाह आन्दा मंगेरती?",
-        "hook": "Mengerti = समझना. Apakah = क्या."
-      },
-      {
-        "en": "English language",
-        "indo": "Bahasa Inggris",
-        "hi": "बाहासा इंग्रिस",
-        "hook": "Bahasa = संस्कृत भाषा."
-      },
-      {
-        "en": "I (Self)",
-        "indo": "Saya",
-        "hi": "साया",
-        "hook": "Saya = विनम्र और मानक 'मैं'."
-      },
-      {
-        "en": "No / Not",
-        "indo": "Tidak",
-        "hi": "तीदाक",
-        "hook": "Tidak = क्रिया और विशेषण का निषेध."
-      },
-      {
-        "en": "A little",
-        "indo": "Sedikit",
-        "hi": "सेदीकीत",
-        "hook": "Sedikit = थोड़ा सा."
-      },
-      {
-        "en": "Person / People",
-        "indo": "Orang",
-        "hi": "ओरांग",
-        "hook": "Orang = व्यक्ति / इंसान."
-      },
-      {
-        "en": "American",
-        "indo": "Amerika",
-        "hi": "अमेरीका",
-        "hook": "Orang Amerika = अमेरिकी नागरिक."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What is 'Excuse me' in Indonesian?",
-        "options": [
-          "Permisi",
-          "Terima kasih",
-          "Selamat",
-          "Silakan"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What does 'Mengerti' mean?",
-        "options": [
-          "To eat",
-          "To understand",
-          "To speak",
-          "To go"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'A little'?",
-        "options": [
-          "Banyak",
-          "Mahal",
-          "Sedikit",
-          "Bagus"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "Which word means 'Language'?",
-        "options": [
-          "Orang",
-          "Bicara",
-          "Kata",
-          "Bahasa"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "A - da",
-        "meaning": "There is / Have"
-      },
-      {
-        "word": "A - pa",
-        "meaning": "What"
-      },
-      {
-        "word": "I - ni",
-        "meaning": "This"
-      },
-      {
-        "word": "I - tu",
-        "meaning": "That"
-      },
-      {
-        "word": "Sa - ya",
-        "meaning": "I / Me"
-      },
-      {
-        "word": "Pa - gi",
-        "meaning": "Morning"
-      },
-      {
-        "word": "Si - ang",
-        "meaning": "Midday"
-      },
-      {
-        "word": "Ma - lam",
-        "meaning": "Night"
-      },
-      {
-        "word": "Ba - ha - sa",
-        "meaning": "Language"
-      },
-      {
-        "word": "Ti - dak",
-        "meaning": "No / Not"
-      }
-    ]
-  },
-  "2": {
-    "lesson": 2,
-    "title": "Greetings, Well-being & Location (कुशल-मंगल और दिशा ज्ञान)",
-    "audio": "2_5420097699322022174.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Good morning, sir!",
-        "indo": "Selamat pagi, Pak!",
-        "hi": "सलामात पागी, पाक!"
-      },
-      {
-        "speaker": "B",
-        "en": "Good morning! How are you?",
-        "indo": "Selamat pagi! Apa kabar?",
-        "hi": "सलामात पागी! आपा काबार?"
-      },
-      {
-        "speaker": "A",
-        "en": "Good news (I am fine), thank you.",
-        "indo": "Kabar baik, terima kasih.",
-        "hi": "काबार बाईक, तरीमा कासीह."
-      },
-      {
-        "speaker": "A",
-        "en": "Where is Jalan Thamrin?",
-        "indo": "Di mana Jalan Thamrin?",
-        "hi": "दी माना जालान थामरिन?"
-      },
-      {
-        "speaker": "B",
-        "en": "It's over there, sir.",
-        "indo": "Di sana, Pak.",
-        "hi": "दी साना, पाक."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Good morning",
-        "indo": "Selamat pagi",
-        "hi": "सलामात पागी",
-        "hook": "Pagi = सुबह."
-      },
-      {
-        "en": "How are you? (What news?)",
-        "indo": "Apa kabar?",
-        "hi": "आपा काबार?",
-        "hook": "Kabar = ख़बर (News)."
-      },
-      {
-        "en": "Fine / Good",
-        "indo": "Baik",
-        "hi": "बाईक",
-        "hook": "Kabar baik = अच्छी ख़बर."
-      },
-      {
-        "en": "Thank you",
-        "indo": "Terima kasih",
-        "hi": "तरीमा कासीह",
-        "hook": "Terima = स्वीकार करना, Kasih = प्रेम."
-      },
-      {
-        "en": "Where (at where)",
-        "indo": "Di mana",
-        "hi": "दी माना",
-        "hook": "Di = में/पर, Mana = कहाँ."
-      },
-      {
-        "en": "Road / Street",
-        "indo": "Jalan",
-        "hi": "जालान",
-        "hook": "Jalan = चलना या सड़क."
-      },
-      {
-        "en": "Over there",
-        "indo": "Di sana",
-        "hi": "दी साना",
-        "hook": "Di sana = वहाँ (दूर)."
-      },
-      {
-        "en": "Over here",
-        "indo": "Di sini",
-        "hi": "दी सीनी",
-        "hook": "Di sini = यहाँ (पास)."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "How do you ask 'How are you?'",
-        "options": [
-          "Apa kabar?",
-          "Di mana?",
-          "Siapa nama?",
-          "Mau apa?"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'Thank you' in Indonesian?",
-        "options": [
-          "Sama-sama",
-          "Terima kasih",
-          "Permisi",
-          "Selamat"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "What does 'Di mana' mean?",
-        "options": [
-          "How much",
-          "Who",
-          "Where",
-          "When"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What is 'Street / Road'?",
-        "options": [
-          "Pasar",
-          "Hotel",
-          "Rumah",
-          "Jalan"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Ka - bar",
-        "meaning": "News"
-      },
-      {
-        "word": "Ba - ik",
-        "meaning": "Good / Well"
-      },
-      {
-        "word": "Sa - na",
-        "meaning": "There"
-      },
-      {
-        "word": "Si - ni",
-        "meaning": "Here"
-      },
-      {
-        "word": "Ja - lan",
-        "meaning": "Road / Walk"
-      },
-      {
-        "word": "Te - ri - ma",
-        "meaning": "Receive / Accept"
-      },
-      {
-        "word": "Ka - sih",
-        "meaning": "Affection / Love"
-      },
-      {
-        "word": "No - na",
-        "meaning": "Miss"
-      },
-      {
-        "word": "Ba - pak",
-        "meaning": "Father / Sir"
-      },
-      {
-        "word": "Ma - na",
-        "meaning": "Where / Which"
-      }
-    ]
-  },
-  "3": {
-    "lesson": 3,
-    "title": "Food, Drink & Dining Out (खान-पान और रेस्टोरेंट)",
-    "audio": "2_5420097699322022178.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Are you hungry?",
-        "indo": "Apakah Anda lapar?",
-        "hi": "आपाकाह आन्दा लापार?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I want to eat something.",
-        "indo": "Ya, saya mau makan sesuatu.",
-        "hi": "या, साया माउ माकान सेसुआतू."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do you want to eat?",
-        "indo": "Mau makan di mana?",
-        "hi": "माउ माकान दी माना?"
-      },
-      {
-        "speaker": "B",
-        "en": "At the hotel restaurant.",
-        "indo": "Di restoran hotel.",
-        "hi": "दी रेस्टोरान होटेल."
-      },
-      {
-        "speaker": "A",
-        "en": "Do you want to drink tea or coffee?",
-        "indo": "Mau minum teh atau kopi?",
-        "hi": "माउ मिनुम तेह आताउ कोपी?"
-      },
-      {
-        "speaker": "B",
-        "en": "I want drinking water, please.",
-        "indo": "Saya mau minum air.",
-        "hi": "साया माउ मिनुम आइर."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Want / Will (Magical Word)",
-        "indo": "Mau",
-        "hi": "माउ",
-        "hook": "Mau = मुझे चाहिए / मैं चाहता हूँ."
-      },
-      {
-        "en": "To eat",
-        "indo": "Makan",
-        "hi": "माकान",
-        "hook": "Makan = खाना."
-      },
-      {
-        "en": "To drink",
-        "indo": "Minum",
-        "hi": "मिनुम",
-        "hook": "Minum = पीना."
-      },
-      {
-        "en": "Water",
-        "indo": "Air",
-        "hi": "आइर",
-        "hook": "Air = पानी."
-      },
-      {
-        "en": "Tea",
-        "indo": "Teh",
-        "hi": "तेह",
-        "hook": "Teh = चाय."
-      },
-      {
-        "en": "Coffee",
-        "indo": "Kopi",
-        "hi": "कोपी",
-        "hook": "Kopi = कॉफ़ी."
-      },
-      {
-        "en": "Or",
-        "indo": "Atau",
-        "hi": "आताउ",
-        "hook": "Atau = या (Either/Or)."
-      },
-      {
-        "en": "Hungry",
-        "indo": "Lapar",
-        "hi": "लापार",
-        "hook": "Lapar = भूखा."
-      },
-      {
-        "en": "Something",
-        "indo": "Sesuatu",
-        "hi": "सेसुआतू",
-        "hook": "Sesuatu = कुछ."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What is 'To drink'?",
-        "options": [
-          "Minum",
-          "Makan",
-          "Mau",
-          "Tidur"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'Water' in Indonesian?",
-        "options": [
-          "Susu",
-          "Air",
-          "Teh",
-          "Kopi"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Which word means 'To eat'?",
-        "options": [
-          "Beli",
-          "Jalan",
-          "Makan",
-          "Minum"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Atau' mean?",
-        "options": [
-          "And",
-          "With",
-          "Because",
-          "Or"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Ma - kan",
-        "meaning": "Eat"
-      },
-      {
-        "word": "Mi - num",
-        "meaning": "Drink"
-      },
-      {
-        "word": "A - ir",
-        "meaning": "Water"
-      },
-      {
-        "word": "Ko - pi",
-        "meaning": "Coffee"
-      },
-      {
-        "word": "A - tau",
-        "meaning": "Or"
-      },
-      {
-        "word": "La - par",
-        "meaning": "Hungry"
-      },
-      {
-        "word": "Re - sto - ran",
-        "meaning": "Restaurant"
-      },
-      {
-        "word": "Ho - tel",
-        "meaning": "Hotel"
-      },
-      {
-        "word": "Teh",
-        "meaning": "Tea"
-      },
-      {
-        "word": "Mau",
-        "meaning": "Want"
-      }
-    ]
-  },
-  "4": {
-    "lesson": 4,
-    "title": "Shopping & Money (Belanja & Uang)",
-    "audio": "2_5420097699322022185.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 4: Shopping & Money (Belanja & Uang)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "5": {
-    "lesson": 5,
-    "title": "Bargaining & Prices (Tawar Menawar & Harga)",
-    "audio": "2_5420097699322022254.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 5: Bargaining & Prices (Tawar Menawar & Harga)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "6": {
-    "lesson": 6,
-    "title": "Time, Hours & Clock (Jam & Waktu)",
-    "audio": "2_5420097699322022255.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 6: Time, Hours & Clock (Jam & Waktu)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "7": {
-    "lesson": 7,
-    "title": "Daily Appointments (Janji & Hari)",
-    "audio": "2_5420097699322022257.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 7: Daily Appointments (Janji & Hari)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "8": {
-    "lesson": 8,
-    "title": "Taxi & Street Movement (Ojek & Taksi)",
-    "audio": "2_5420097699322022259.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 8: Taxi & Street Movement (Ojek & Taksi)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "9": {
-    "lesson": 9,
-    "title": "Transit, Train & Airport (Stasiun & Bandara)",
-    "audio": "2_5420097699322022261.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 9: Transit, Train & Airport (Stasiun & Bandara)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "10": {
-    "lesson": 10,
-    "title": "Family, Social Relations (Keluarga & Teman)",
-    "audio": "2_5420097699322022262.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 10: Family, Social Relations (Keluarga & Teman)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "11": {
-    "lesson": 11,
-    "title": "Meeting People & Work (Pertemuan & Kerja)",
-    "audio": "2_5420097699322022263.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 11: Meeting People & Work (Pertemuan & Kerja)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "12": {
-    "lesson": 12,
-    "title": "Hotel Check-in & Rooms (Kamar Hotel)",
-    "audio": "2_5420097699322022265.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 12: Hotel Check-in & Rooms (Kamar Hotel)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "13": {
-    "lesson": 13,
-    "title": "Dining Warung Specialties (Makanan Lokal)",
-    "audio": "2_5420097699322022267.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 13: Dining Warung Specialties (Makanan Lokal)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "14": {
-    "lesson": 14,
-    "title": "Ordering Specific Quantities (Jumlah & Porsi)",
-    "audio": "2_5420097699322022268.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 14: Ordering Specific Quantities (Jumlah & Porsi)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "15": {
-    "lesson": 15,
-    "title": "Directions, Left & Right (Kiri & Kanan)",
-    "audio": "2_5420097699322022271.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 15: Directions, Left & Right (Kiri & Kanan)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "16": {
-    "lesson": 16,
-    "title": "Distance & Kilometers (Jarak & Kilometer)",
-    "audio": "2_5420097699322022272.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 16: Distance & Kilometers (Jarak & Kilometer)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "17": {
-    "lesson": 17,
-    "title": "Weather, Rain & Travel (Cuaca & Hujan)",
-    "audio": "2_5420097699322022273.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 17: Weather, Rain & Travel (Cuaca & Hujan)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "18": {
-    "lesson": 18,
-    "title": "Weekend Plans & Trips (Akhir Pekan)",
-    "audio": "2_5420097699322022276.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 18: Weekend Plans & Trips (Akhir Pekan)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "19": {
-    "lesson": 19,
-    "title": "Expressing Needs & Urgent Tasks (Kebutuhan Penting)",
-    "audio": "2_5420097699322022277.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 19: Expressing Needs & Urgent Tasks (Kebutuhan Penting)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "20": {
-    "lesson": 20,
-    "title": "Medical Help & Pharmacy (Apotek & Sakit)",
-    "audio": "2_5420097699322022278.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 20: Medical Help & Pharmacy (Apotek & Sakit)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "21": {
-    "lesson": 21,
-    "title": "Money Exchange & ATM (Tukar Uang & Bank)",
-    "audio": "2_5420097699322022283.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 21: Money Exchange & ATM (Tukar Uang & Bank)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "22": {
-    "lesson": 22,
-    "title": "Shopping Clothes & Sizes (Ukuran Baju)",
-    "audio": "2_5420097699322022285.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 22: Shopping Clothes & Sizes (Ukuran Baju)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "23": {
-    "lesson": 23,
-    "title": "Expressing Likes & Opinions (Suka & Pendapat)",
-    "audio": "2_5420097699322022286.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 23: Expressing Likes & Opinions (Suka & Pendapat)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "24": {
-    "lesson": 24,
-    "title": "Telephone & Mobile Chat (Telepon & WhatsApp)",
-    "audio": "2_5420097699322022289.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 24: Telephone & Mobile Chat (Telepon & WhatsApp)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "25": {
-    "lesson": 25,
-    "title": "Household & Neighborhood (Rumah & Tetangga)",
-    "audio": "2_5420097699322022337.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 25: Household & Neighborhood (Rumah & Tetangga)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "26": {
-    "lesson": 26,
-    "title": "Indonesian Customs & Etiquette (Sopan Santun)",
-    "audio": "2_5420097699322022338.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 26: Indonesian Customs & Etiquette (Sopan Santun)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "27": {
-    "lesson": 27,
-    "title": "Slang vs Formal Speech (Bahasa Gaul)",
-    "audio": "2_5420097699322022340.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 27: Slang vs Formal Speech (Bahasa Gaul)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "28": {
-    "lesson": 28,
-    "title": "Business & Work Collaboration (Kerjasama)",
-    "audio": "2_5420097699322022347.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 28: Business & Work Collaboration (Kerjasama)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "29": {
-    "lesson": 29,
-    "title": "Expressing Feelings & Emotions (Perasaan)",
-    "audio": "2_5420097699322022352.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 29: Expressing Feelings & Emotions (Perasaan)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  },
-  "30": {
-    "lesson": 30,
-    "title": "Deep Master Fluency Review (Kefasihan Total)",
-    "audio": "2_5420097699322022354.mp3",
-    "dialogue": [
-      {
-        "speaker": "A",
-        "en": "Dialogue practice for Day 30: Deep Master Fluency Review (Kefasihan Total)",
-        "indo": "Bisa bicara bahasa Indonesia?",
-        "hi": "बीसा बीचारा बाहासा इंडोनेशिया?"
-      },
-      {
-        "speaker": "B",
-        "en": "Yes, I can speak a little.",
-        "indo": "Ya, saya bisa bicara sedikit.",
-        "hi": "या, साया बीसा बीचारा सेदीकीत."
-      },
-      {
-        "speaker": "A",
-        "en": "Where do we go now?",
-        "indo": "Mau ke mana sekarang?",
-        "hi": "माउ के माना सेकारांग?"
-      },
-      {
-        "speaker": "B",
-        "en": "Let's proceed together.",
-        "indo": "Mari kita pergi bersama.",
-        "hi": "मारी कीता पेरगी बेरसामा."
-      }
-    ],
-    "flashcards": [
-      {
-        "en": "Can / Able to",
-        "indo": "Bisa",
-        "hi": "बीसा",
-        "hook": "Bisa = कर सकना (Capable)."
-      },
-      {
-        "en": "To speak / Talk",
-        "indo": "Bicara",
-        "hi": "बीचारा",
-        "hook": "Bicara = विचार/बोलना (संस्कृत विचार)."
-      },
-      {
-        "en": "Now",
-        "indo": "Sekarang",
-        "hi": "सेकारांग",
-        "hook": "Sekarang = अभी / वर्तमान में."
-      },
-      {
-        "en": "We / Us (Inclusive)",
-        "indo": "Kita",
-        "hi": "कीता",
-        "hook": "Kita = हम सब (आप और मैं)."
-      },
-      {
-        "en": "Together",
-        "indo": "Bersama",
-        "hi": "बेरसामा",
-        "hook": "Bersama = साथ-साथ (समान)."
-      },
-      {
-        "en": "To go",
-        "indo": "Pergi",
-        "hi": "पेरगी",
-        "hook": "Pergi = जाना."
-      }
-    ],
-    "quickMatch": [
-      {
-        "q": "What does 'Bisa' mean?",
-        "options": [
-          "Can / Able to",
-          "Cannot",
-          "Want",
-          "Go"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "What is 'To speak' in Indonesian?",
-        "options": [
-          "Makan",
-          "Bicara",
-          "Minum",
-          "Tidur"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "How do you say 'Now'?",
-        "options": [
-          "Nanti",
-          "Kemarin",
-          "Sekarang",
-          "Besok"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "What does 'Pergi' mean?",
-        "options": [
-          "To come",
-          "To buy",
-          "To drink",
-          "To go"
-        ],
-        "correct": 3
-      }
-    ],
-    "readingSet": [
-      {
-        "word": "Bi - sa",
-        "meaning": "Can / Able"
-      },
-      {
-        "word": "Bi - ca - ra",
-        "meaning": "Speak"
-      },
-      {
-        "word": "Se - ka - rang",
-        "meaning": "Now"
-      },
-      {
-        "word": "Ki - ta",
-        "meaning": "We / Us"
-      },
-      {
-        "word": "Per - gi",
-        "meaning": "Go"
-      },
-      {
-        "word": "Ber - sa - ma",
-        "meaning": "Together"
-      },
-      {
-        "word": "Ma - ri",
-        "meaning": "Let's / Come"
-      },
-      {
-        "word": "Su - dah",
-        "meaning": "Already"
-      },
-      {
-        "word": "Be - lum",
-        "meaning": "Not yet"
-      },
-      {
-        "word": "La - gi",
-        "meaning": "Again / More"
-      }
-    ]
-  }
-};
 var activePimDay = 1;
 var currentPlatformSegment = 'mission';
 
@@ -6344,28 +2282,365 @@ function switchPlatformSegment(seg) {
   currentPlatformSegment = seg;
   var btnMission = document.getElementById('tabBtnMission');
   var btnPimsleur = document.getElementById('tabBtnPimsleur');
+  var btnGaul = document.getElementById('tabBtnGaul');
   var missionStage = document.getElementById('missionStage');
   var pimsleurStage = document.getElementById('pimsleurSuiteStage');
+  var gaulStage = document.getElementById('gaulStage');
   var badge = document.getElementById('badgeActiveMode');
 
-  if (seg === 'mission') {
-    btnMission.classList.add('active');
-    btnPimsleur.classList.remove('active');
-    if (badge) { badge.innerText = 'MISSION VAULT'; badge.style.color = '#38bdf8'; }
-    if (missionStage) missionStage.style.display = 'flex';
-    if (pimsleurStage) pimsleurStage.style.display = 'none';
-  } else {
-    btnMission.classList.remove('active');
-    btnPimsleur.classList.add('active');
-    if (badge) { badge.innerText = 'PIMSLEUR SUITE'; badge.style.color = '#fbbf24'; }
-    if (missionStage) missionStage.style.display = 'none';
-    if (pimsleurStage) {
-      pimsleurStage.style.display = 'flex';
-      renderPimsleurSuite();
-    }
+  if (btnMission) btnMission.classList.toggle('active', seg === 'mission');
+  if (btnPimsleur) btnPimsleur.classList.toggle('active', seg === 'pimsleur');
+  if (btnGaul) btnGaul.classList.toggle('active', seg === 'gaul');
+  if (missionStage) missionStage.style.display = seg === 'mission' ? 'flex' : 'none';
+  if (pimsleurStage) pimsleurStage.style.display = seg === 'pimsleur' ? 'flex' : 'none';
+  if (gaulStage) gaulStage.style.display = seg === 'gaul' ? 'flex' : 'none';
+
+  if (badge) {
+    if (seg === 'mission') { badge.innerText = 'MISSION VAULT'; badge.style.color = '#38bdf8'; }
+    else if (seg === 'pimsleur') { badge.innerText = 'PIMSLEUR SUITE'; badge.style.color = '#fbbf24'; }
+    else { badge.innerText = 'NATIVE GAUL'; badge.style.color = '#d0bcff'; }
   }
+
+  if (seg === 'pimsleur') renderPimsleurSuite();
+  if (seg === 'gaul') renderGaulStage();
   toggleDrawer(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+var activeGaulCategory = 'all';
+var activeGaulDay = 1;
+var activeGaulWaveIdx = 0;
+var gaulSubMode = 'days30';
+var gaulQuizState = { total: 0, score: 0 };
+var cachedIndoVoice = null;
+var gaulAutoPlayRunning = false;
+
+function getIndonesianSpeechVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  var voices = window.speechSynthesis.getVoices() || [];
+  var idVoices = voices.filter(function(v) {
+    var lang = (v.lang || '').toLowerCase();
+    var name = (v.name || '').toLowerCase();
+    return lang.startsWith('id') || name.indexOf('indonesia') !== -1 || name.indexOf('bahasa') !== -1;
+  });
+  if (idVoices.length > 0) {
+    cachedIndoVoice = idVoices.find(function(v) { return v.name.toLowerCase().indexOf('google') !== -1; }) || idVoices[0];
+    return cachedIndoVoice;
+  }
+  return null;
+}
+if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+  window.speechSynthesis.onvoiceschanged = getIndonesianSpeechVoice;
+}
+
+function switchGaulWave(wIdx) {
+  activeGaulWaveIdx = wIdx;
+  var buttons = document.querySelectorAll('#gaulWaveTabsList .btn-wave');
+  buttons.forEach(function(btn, idx) {
+    btn.classList.toggle('active', idx === 5 ? activeGaulWaveIdx === -1 : activeGaulWaveIdx === idx);
+  });
+  var labelEl = document.getElementById('activeGaulWaveLabel');
+  if (labelEl) {
+    var names = ['Wave 1 (Phrases 1 - 20)', 'Wave 2 (Phrases 21 - 40)', 'Wave 3 (Phrases 41 - 60)', 'Wave 4 (Phrases 61 - 80)', 'Wave 5 (Phrases 81 - 100)'];
+    labelEl.innerText = activeGaulWaveIdx === -1 ? '👁️ Showing All 100 Phrases' : (names[activeGaulWaveIdx] || 'Wave');
+  }
+  renderGaul30Days();
+}
+
+function switchGaulSubMode(mode) {
+  gaulSubMode = mode;
+  var sec30 = document.getElementById('gaul30DaySection');
+  var secRef = document.getElementById('gaulRefSection');
+  var b30 = document.getElementById('btnGaulMode30');
+  var bRef = document.getElementById('btnGaulModeRef');
+  if (sec30) sec30.style.display = mode === 'days30' ? 'flex' : 'none';
+  if (secRef) secRef.style.display = mode === 'ref' ? 'flex' : 'none';
+  if (b30) b30.classList.toggle('active', mode === 'days30');
+  if (bRef) bRef.classList.toggle('active', mode === 'ref');
+  renderGaulStage();
+}
+
+function selectGaulDay(d) {
+  activeGaulDay = Math.max(1, Math.min(30, d || 1));
+  renderGaul30Days();
+}
+
+function stepGaulDay(delta) {
+  selectGaulDay(activeGaulDay + delta);
+}
+
+function loadGaulDaysCompleted() {
+  try {
+    var raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    var parsed = raw ? JSON.parse(raw) : {};
+    return parsed.gaulDaysCompleted || {};
+  } catch { return {}; }
+}
+
+function toggleGaulDayComplete() {
+  var data = loadProgressData();
+  data.gaulDaysCompleted = data.gaulDaysCompleted || {};
+  var k = String(activeGaulDay);
+  if (data.gaulDaysCompleted[k]) delete data.gaulDaysCompleted[k];
+  else data.gaulDaysCompleted[k] = true;
+  saveProgressData(data);
+  renderGaul30Days();
+}
+
+async function playAllGaulDayPhrases() {
+  if (typeof nativeGaul30Days === 'undefined') return;
+  var btn = document.getElementById('btnGaulPlayAll');
+  if (gaulAutoPlayRunning) {
+    gaulAutoPlayRunning = false;
+    if (window.activeWordAudio) window.activeWordAudio.pause();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (btn) { btn.classList.remove('active'); btn.innerText = '🔊 Play Wave (TTS)'; }
+    return;
+  }
+  var dayObj = nativeGaul30Days[activeGaulDay - 1];
+  if (!dayObj || !dayObj.sectors) return;
+  var sectorsToPlay = activeGaulWaveIdx === -1 ? dayObj.sectors : [dayObj.sectors[activeGaulWaveIdx] || dayObj.sectors[0]];
+  gaulAutoPlayRunning = true;
+  if (btn) { btn.classList.add('active'); btn.innerText = '⏹ Stop Wave'; }
+  for (var s = 0; s < sectorsToPlay.length; s++) {
+    var items = sectorsToPlay[s].items;
+    for (var i = 0; i < items.length; i++) {
+      if (!gaulAutoPlayRunning) break;
+      await speakGaulPhrase(items[i].example.split('(')[0].trim());
+      await new Promise(function(r) { setTimeout(r, 300); });
+    }
+  }
+  gaulAutoPlayRunning = false;
+  if (btn) { btn.classList.remove('active'); btn.innerText = '🔊 Play Wave (TTS)'; }
+}
+
+function renderGaul30Days() {
+  if (typeof nativeGaul30Days === 'undefined') return;
+  var dd = document.getElementById('gaulDayDropdown');
+  var progEl = document.getElementById('gaul30ProgressText');
+  var doneBtn = document.getElementById('btnGaulDayDone');
+  var stage = document.getElementById('gaulDayStage');
+  var completed = loadGaulDaysCompleted();
+
+  if (dd) {
+    dd.innerHTML = nativeGaul30Days.map(function(d) {
+      var mark = completed[String(d.day)] ? '✅ ' : '';
+      return '<option value="' + d.day + '"' + (d.day === activeGaulDay ? ' selected' : '') + '>' + mark + 'Day ' + d.day + ': ' + escapeHtml(d.title) + ' (100 Phrases)</option>';
+    }).join('');
+  }
+  var doneCount = Object.keys(completed).length;
+  if (progEl) progEl.innerText = doneCount + ' / 30 Days Practiced';
+  if (doneBtn) {
+    var isDone = Boolean(completed[String(activeGaulDay)]);
+    doneBtn.classList.toggle('active', isDone);
+    doneBtn.innerText = isDone ? '✅ Day Practiced' : '☐ Mark Day Practiced';
+  }
+
+  var dayObj = nativeGaul30Days[activeGaulDay - 1];
+  if (!stage || !dayObj) return;
+  var sectorsToShow = activeGaulWaveIdx === -1
+    ? dayObj.sectors
+    : [dayObj.sectors[activeGaulWaveIdx] || dayObj.sectors[0]];
+
+  stage.innerHTML = '<div style="background:#211f26; border:1px solid #36343b; border-radius:16px; padding:14px 18px; margin-bottom:12px;">' +
+    '<div style="font-size:0.75rem; color:#d0bcff; font-weight:800;">' + escapeHtml(dayObj.phase) + '</div>' +
+    '<div style="font-size:1.15rem; font-weight:800; color:#fff; margin-top:2px;">Day ' + dayObj.day + ': ' + escapeHtml(dayObj.title) + ' (100 Phrases)</div>' +
+    '<div style="font-size:0.8rem; color:var(--dim); margin-top:2px;">🎯 ' + escapeHtml(dayObj.focus) + '</div>' +
+  '</div>' +
+  sectorsToShow.map(function(sec) {
+    return '<div class="sector-block" style="margin-bottom:14px;">' +
+      '<div class="sector-header">' +
+        '<div class="sector-title">' + escapeHtml(sec.title) + '</div>' +
+        '<span class="sector-count">' + sec.items.length + ' Phrases • Bahasa Gaul</span>' +
+      '</div>' +
+      '<div class="cards-grid">' +
+        sec.items.map(function(it) {
+          var speakText = it.example.split('(')[0].trim();
+          return '<div class="word-card" data-gaul-speak="' + escapeHtml(speakText) + '">' +
+            '<div>' +
+              '<div class="word-indo">' + escapeHtml(it.casual) + '</div>' +
+              '<div style="font-size:0.75rem; color:#94a3b8; margin-top:2px;">Textbook: <span style="text-decoration:line-through;">' + escapeHtml(it.formal) + '</span></div>' +
+              '<div class="word-hi devanagari">[ ' + escapeHtml(it.hi) + ' ]</div>' +
+              '<div class="word-en">' + escapeHtml(it.en) + ' <span class="devanagari" style="color:#fbbf24;">(' + escapeHtml(it.hiMeaning || '') + ')</span></div>' +
+              '<div style="font-size:0.78rem; color:#d0bcff; margin-top:6px;">🗣️ ' + escapeHtml(it.example) + '</div>' +
+            '</div>' +
+            '<button class="btn-play-mini" style="pointer-events:none;">🔊</button>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+document.getElementById('gaulDayStage')?.addEventListener('click', function(e) {
+  var card = e.target.closest('.word-card[data-gaul-speak]');
+  if (card) speakGaulPhrase(card.getAttribute('data-gaul-speak'));
+});
+
+function speakGaulPhrase(text) {
+  if (!text) return Promise.resolve();
+  var cleanText = String(text).trim();
+  if (!cleanText) return Promise.resolve();
+
+  // Prefer genuine Indonesian MP3 audio via local /tts (tl=id) when available,
+  // or explicit Indonesian speechSynthesis voice (never fall back silently to English if avoidable).
+  var indoVoice = getIndonesianSpeechVoice();
+  var canUseLocalTts = location.protocol.indexOf('http') === 0 && location.hostname.indexOf('github.io') === -1;
+
+  if (canUseLocalTts) {
+    return new Promise(function(resolve) {
+      if (!window.activeWordAudio) {
+        window.activeWordAudio = new Audio();
+      }
+      var player = window.activeWordAudio;
+      if (typeof revokeActiveBlobUrl === 'function') revokeActiveBlobUrl();
+      player.pause();
+      player.loop = false;
+      player.playbackRate = typeof globalPlaybackRate === 'number' ? globalPlaybackRate : 1;
+
+      var done = function() {
+        player.removeEventListener('ended', done);
+        player.removeEventListener('error', onErr);
+        resolve();
+      };
+      var onErr = function() {
+        player.removeEventListener('ended', done);
+        player.removeEventListener('error', onErr);
+        speakWithIndoVoiceFallback(cleanText, indoVoice).then(resolve);
+      };
+      player.addEventListener('ended', done);
+      player.addEventListener('error', onErr);
+      player.src = 'tts?q=' + encodeURIComponent(cleanText);
+      player.currentTime = 0;
+      var p = player.play();
+      if (p && p.catch) p.catch(onErr);
+    });
+  }
+
+  return speakWithIndoVoiceFallback(cleanText, indoVoice);
+}
+
+function speakWithIndoVoiceFallback(text, indoVoice) {
+  if (!('speechSynthesis' in window)) return Promise.resolve();
+  return new Promise(function(resolve) {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'id-ID';
+    if (indoVoice) u.voice = indoVoice;
+    u.rate = typeof globalPlaybackRate === 'number' ? globalPlaybackRate : 1;
+    u.onend = resolve;
+    u.onerror = resolve;
+    window.speechSynthesis.speak(u);
+  });
+}
+
+function selectGaulCategory(catId) {
+  activeGaulCategory = catId;
+  renderGaulStage();
+}
+
+function renderGaulStage() {
+  renderGaul30Days();
+  if (typeof nativeGaulData === 'undefined') return;
+  var tabsEl = document.getElementById('gaulCategoryTabs');
+  var container = document.getElementById('gaulCardsContainer');
+  if (!tabsEl || !container) return;
+
+  var tabsHtml = '<button class="btn-pill-sm ' + (activeGaulCategory === 'all' ? 'active' : '') + '" onclick="selectGaulCategory(\'all\')">All Modules</button>';
+  nativeGaulData.forEach(function(cat) {
+    tabsHtml += '<button class="btn-pill-sm ' + (activeGaulCategory === cat.id ? 'active' : '') + '" onclick="selectGaulCategory(\'' + escapeHtml(cat.id) + '\')">' + escapeHtml(cat.title.split('(')[0].trim()) + '</button>';
+  });
+  tabsEl.innerHTML = tabsHtml;
+
+  var catsToShow = activeGaulCategory === 'all'
+    ? nativeGaulData
+    : nativeGaulData.filter(function(c) { return c.id === activeGaulCategory; });
+
+  container.innerHTML = catsToShow.map(function(cat) {
+    return '<div class="sector-block">' +
+      '<div class="sector-header">' +
+        '<div><div class="sector-title">' + escapeHtml(cat.title) + '</div>' +
+        '<div style="font-size:0.78rem; color:var(--dim); margin-top:2px;">' + escapeHtml(cat.subtitle) + '</div></div>' +
+        '<span class="sector-count">' + cat.items.length + ' Patterns</span>' +
+      '</div>' +
+      '<div class="cards-grid">' +
+        cat.items.map(function(it) {
+          var speakText = it.example.split('(')[0].trim();
+          return '<div class="word-card" data-gaul-speak="' + escapeHtml(speakText) + '">' +
+            '<div>' +
+              '<div class="word-indo">' + escapeHtml(it.casual) + '</div>' +
+              '<div style="font-size:0.75rem; color:#94a3b8; margin-top:2px;">Textbook: <span style="text-decoration:line-through;">' + escapeHtml(it.formal) + '</span></div>' +
+              '<div class="word-hi devanagari">[ ' + escapeHtml(it.hi) + ' ]</div>' +
+              '<div class="word-en">' + escapeHtml(it.en) + ' <span class="devanagari" style="color:#fbbf24;">(' + escapeHtml(it.hiMeaning || '') + ')</span></div>' +
+              '<div class="word-hook">💡 ' + escapeHtml(it.tip) + '</div>' +
+              '<div style="font-size:0.78rem; color:#d0bcff; margin-top:6px;">🗣️ ' + escapeHtml(it.example) + '</div>' +
+            '</div>' +
+            '<button class="btn-play-mini" style="pointer-events:none;">🔊</button>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+document.getElementById('gaulCardsContainer')?.addEventListener('click', function(e) {
+  var card = e.target.closest('.word-card[data-gaul-speak]');
+  if (card) speakGaulPhrase(card.getAttribute('data-gaul-speak'));
+});
+
+function toggleGaulQuiz(forceState) {
+  var panel = document.getElementById('gaulQuizPanel');
+  if (!panel) return;
+  var open = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+  panel.classList.toggle('open', open);
+  if (open) generateGaulQuiz();
+}
+
+function generateGaulQuiz() {
+  if (typeof nativeGaulData === 'undefined') return;
+  var listEl = document.getElementById('gaulQuizList');
+  var scoreEl = document.getElementById('gaulQuizScore');
+  if (!listEl) return;
+
+  var allItems = nativeGaulData.reduce(function(acc, c) { return acc.concat(c.items); }, []);
+  var picked = allItems.slice().sort(function() { return Math.random() - 0.5; }).slice(0, 6);
+  gaulQuizState = { total: picked.length, score: 0 };
+  if (scoreEl) scoreEl.innerText = '0 / ' + gaulQuizState.total;
+
+  listEl.innerHTML = picked.map(function(item, idx) {
+    var distractors = allItems.filter(function(x) { return x.casual !== item.casual; }).sort(function() { return Math.random() - 0.5; }).slice(0, 3);
+    var opts = [item].concat(distractors).sort(function() { return Math.random() - 0.5; });
+    return '<div style="background:#141218; border:1px solid #36343b; border-radius:14px; padding:14px;">' +
+      '<div style="font-weight:800; color:#f8fafc; margin-bottom:8px;">' + (idx + 1) + '. Native casual way to say: <span style="color:#38bdf8;">"' + escapeHtml(item.formal) + '"</span> (' + escapeHtml(item.en) + ')</div>' +
+      '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">' +
+        opts.map(function(o) {
+          return '<button class="btn-pill-sm" style="text-align:left; border-radius:12px; padding:10px 12px;" data-correct="' + (o.casual === item.casual ? '1' : '0') + '" onclick="answerGaulQuiz(this)">' +
+            escapeHtml(o.casual) + ' <span class="devanagari" style="color:var(--dim); font-size:0.75rem;">[' + escapeHtml(o.hi) + ']</span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function answerGaulQuiz(btn) {
+  var parent = btn.parentElement;
+  if (parent.getAttribute('data-answered') === '1') return;
+  parent.setAttribute('data-answered', '1');
+  if (btn.getAttribute('data-correct') === '1') {
+    gaulQuizState.score++;
+    btn.style.background = '#059669';
+    btn.style.borderColor = '#10b981';
+    btn.style.color = '#fff';
+  } else {
+    btn.style.background = '#e11d48';
+    btn.style.borderColor = '#f43f5e';
+    btn.style.color = '#fff';
+    var rightBtn = parent.querySelector('[data-correct="1"]');
+    if (rightBtn) { rightBtn.style.borderColor = '#10b981'; rightBtn.style.color = '#10b981'; }
+  }
+  var scoreEl = document.getElementById('gaulQuizScore');
+  if (scoreEl) scoreEl.innerText = gaulQuizState.score + ' / ' + gaulQuizState.total;
 }
 
 function populatePimDaySelector() {
@@ -6374,7 +2649,7 @@ function populatePimDaySelector() {
   var html = '';
   for (var d = 1; d <= 30; d++) {
     var item = pimsleurSuiteGlobal[d];
-    html += '<option value="' + d + '"' + (d === activePimDay ? ' selected' : '') + '>Lesson ' + d + ': ' + (item ? item.title.split('(')[0] : '') + '</option>';
+    html += '<option value="' + d + '"' + (d === activePimDay ? ' selected' : '') + '>Lesson ' + d + ': ' + escapeHtml(item ? item.title.split('(')[0] : '') + '</option>';
   }
   sel.innerHTML = html;
 }
@@ -6400,7 +2675,9 @@ function renderPimsleurSuite() {
   if (player && src) {
     src.src = 'pimsleur_audio/' + dData.audio;
     player.load();
+    player.playbackRate = globalPlaybackRate;
   }
+  if (typeof updatePimCompleteButton === 'function') updatePimCompleteButton();
 
   // 1. Flashcards
   var cardsGrid = document.getElementById('pimCardsGrid');
@@ -6411,11 +2688,11 @@ function renderPimsleurSuite() {
           '<span style="font-size:0.75rem; font-weight:800; color:#fbbf24;">CARD #' + (idx + 1) + '</span>' +
           '<span style="font-size:0.72rem; color:#38bdf8;">Tap to flip 👁️</span>' +
         '</div>' +
-        '<div style="font-weight:700; font-size:1rem; color:#f8fafc; margin-top:8px;">🇬🇧 ' + fc.en + '</div>' +
+        '<div style="font-weight:700; font-size:1rem; color:#f8fafc; margin-top:8px;">🇬🇧 ' + escapeHtml(fc.en) + '</div>' +
         '<div class="pim-back" style="display:none; border-top:1px dashed #1e3a5f; padding-top:8px; margin-top:8px;">' +
-          '<div style="font-size:1.1rem; font-weight:800; color:#38bdf8;">🇮🇩 ' + fc.indo + '</div>' +
-          '<div class="devanagari" style="font-size:0.86rem; color:#cbd5e1; margin-top:2px;">[ ' + fc.hi + ' ]</div>' +
-          '<div style="font-size:0.75rem; color:#94a3b8; margin-top:6px;">💡 <b>Hook:</b> ' + fc.hook + '</div>' +
+          '<div style="font-size:1.1rem; font-weight:800; color:#38bdf8;">🇮🇩 ' + escapeHtml(fc.indo) + '</div>' +
+          '<div class="devanagari" style="font-size:0.86rem; color:#cbd5e1; margin-top:2px;">[ ' + escapeHtml(fc.hi) + ' ]</div>' +
+          '<div style="font-size:0.75rem; color:#94a3b8; margin-top:6px;">💡 <b>Hook:</b> ' + escapeHtml(fc.hook) + '</div>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -6426,10 +2703,10 @@ function renderPimsleurSuite() {
   if (quizBox) {
     quizBox.innerHTML = dData.quickMatch.map(function(q, qIdx) {
       return '<div style="background:#080d18; border:1px solid #1e293b; border-radius:10px; padding:14px;">' +
-        '<div style="font-weight:800; font-size:0.95rem; color:#fff; margin-bottom:10px;">' + (qIdx + 1) + '. ' + q.q + '</div>' +
+        '<div style="font-weight:800; font-size:0.95rem; color:#fff; margin-bottom:10px;">' + (qIdx + 1) + '. ' + escapeHtml(q.q) + '</div>' +
         '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">' +
           q.options.map(function(opt, optIdx) {
-            return '<button onclick="checkQuizAnswer(this, ' + (optIdx === q.correct) + ')" style="background:#111a2d; color:#cbd5e1; border:1px solid #334155; padding:10px; border-radius:6px; font-weight:700; text-align:left; cursor:pointer;">' + opt + '</button>';
+            return '<button onclick="checkQuizAnswer(this, ' + (optIdx === q.correct) + ')" style="background:#111a2d; color:#cbd5e1; border:1px solid #334155; padding:10px; border-radius:6px; font-weight:700; text-align:left; cursor:pointer;">' + escapeHtml(opt) + '</button>';
           }).join('') +
         '</div>' +
       '</div>';
@@ -6442,11 +2719,11 @@ function renderPimsleurSuite() {
     dlgBox.innerHTML = dData.dialogue.map(function(d) {
       var isA = d.speaker.indexOf('A') === 0;
       return '<div style="display:flex; flex-direction:column; align-items:' + (isA ? 'flex-start' : 'flex-end') + '; margin-bottom:8px;">' +
-        '<span style="font-size:0.75rem; color:#94a3b8; margin-bottom:2px;">' + d.speaker + '</span>' +
+        '<span style="font-size:0.75rem; color:#94a3b8; margin-bottom:2px;">' + escapeHtml(d.speaker) + '</span>' +
         '<div style="background:' + (isA ? '#111a2d' : '#0284c7') + '; color:#fff; padding:10px 14px; border-radius:10px; max-width:85%; border:1px solid ' + (isA ? '#1e293b' : '#38bdf8') + ';">' +
-          '<div style="font-weight:800; font-size:0.95rem;">🇮🇩 ' + d.indo + '</div>' +
-          '<div class="devanagari" style="font-size:0.8rem; color:' + (isA ? '#cbd5e1' : '#e0f2fe') + ';">[ ' + d.hi + ' ]</div>' +
-          '<div style="font-size:0.82rem; color:' + (isA ? '#94a3b8' : '#dbeafe') + '; margin-top:4px;">🇬🇧 ' + d.en + '</div>' +
+          '<div style="font-weight:800; font-size:0.95rem;">🇮🇩 ' + escapeHtml(d.indo) + '</div>' +
+          '<div class="devanagari" style="font-size:0.8rem; color:' + (isA ? '#cbd5e1' : '#e0f2fe') + ';">[ ' + escapeHtml(d.hi) + ' ]</div>' +
+          '<div style="font-size:0.82rem; color:' + (isA ? '#94a3b8' : '#dbeafe') + '; margin-top:4px;">🇬🇧 ' + escapeHtml(d.en) + '</div>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -6457,8 +2734,8 @@ function renderPimsleurSuite() {
   if (rGrid) {
     rGrid.innerHTML = dData.readingSet.map(function(r) {
       return '<div style="background:#080d18; border:1px solid #1e293b; border-radius:8px; padding:12px; text-align:center;">' +
-        '<div style="font-size:1.15rem; font-weight:800; color:#10b981;">' + r.word + '</div>' +
-        '<div style="font-size:0.78rem; color:#94a3b8; margin-top:2px;">' + r.meaning + '</div>' +
+        '<div style="font-size:1.15rem; font-weight:800; color:#10b981;">' + escapeHtml(r.word) + '</div>' +
+        '<div style="font-size:0.78rem; color:#94a3b8; margin-top:2px;">' + escapeHtml(r.meaning) + '</div>' +
       '</div>';
     }).join('');
   }

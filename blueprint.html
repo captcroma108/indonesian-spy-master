@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇮🇩 Indonesian Master Blueprint: 30-Day Tactical Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Devanagari:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b13;
+    --card: #0e1626;
+    --border: #1e293b;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --dim: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding-bottom: 80px;
+    line-height: 1.5;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .hindi, .devanagari { font-family: 'Noto Sans Devanagari', 'Mangal', sans-serif !important; }
+
+  header {
+    background: #0a101d;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .badge-live {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--emerald);
+    color: var(--emerald);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Master Flow Chart */
+  .flow-card {
+    background: linear-gradient(135deg, #101a2d, #090e18);
+    border: 1px solid #0284c7;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .flow-card h2 {
+    color: var(--accent);
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .step-box {
+    background: #0a1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    position: relative;
+    border-top: 3px solid var(--accent);
+  }
+  .step-num {
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .step-name { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .step-desc { font-size: 0.8rem; color: var(--dim); }
+
+  /* Comparison of Day 1 vs Day 2 */
+  .days-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 768px) {
+    .days-grid { grid-template-columns: 1fr; }
+  }
+
+  .day-col {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .day-col.day2 {
+    border-color: #2b3952;
+    background: #0b1322;
+  }
+  .day-title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .day-pill {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .pill-green { background: #065f46; color: #6ee7b7; }
+  .pill-blue { background: #1e3a8a; color: #93c5fd; }
+
+  /* Module List Inside Day */
+  .module-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mod-item {
+    background: #070c16;
+    border: 1px solid #1a2536;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .mod-icon {
+    font-size: 1.2rem;
+    background: #131f33;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mod-title { font-size: 0.9rem; font-weight: 700; color: #f1f5f9; }
+  .mod-subtitle { font-size: 0.78rem; color: var(--dim); margin-top: 2px; }
+
+  /* Navigation Bar Showcase */
+  .nav-bar-showcase {
+    background: #090e18;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .nav-strip {
+    background: #111a2c;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .btn-demo {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-demo.primary {
+    background: #0284c7;
+    border-color: var(--accent);
+  }
+
+  /* Fast Switch Bar */
+  .bottom-links {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .bottom-btn {
+    background: #131c2e;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .bottom-btn:hover { background: #1e2d4a; }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <span style="font-size: 1.3rem;">🧭</span>
+    <h1 style="font-size: 1.15rem; color: var(--accent); font-weight: 800;">30-DAY COURSE NAVIGATION BLUEPRINT</h1>
+  </div>
+  <span class="badge-live">SYSTEM ARCHITECTURE</span>
+</header>
+
+<div class="container">
+
+  <!-- Master Flow Architecture -->
+  <div class="flow-card">
+    <h2>🎯 Har Din Ka 15-Minute Spy Loop (Daily Navigation Flow)</h2>
+    <p style="font-size: 0.88rem; color: var(--dim);">
+      Aapko koi book ya audio khud se dhundhne ki zaroorat nahi hai. Har din ka module ek sequential 4-step path follow karta hai:
+    </p>
+
+    <div class="flow-steps">
+      <!-- Step 1 -->
+      <div class="step-box">
+        <div class="step-num">STAGE 01 (0-3 MIN)</div>
+        <div class="step-name">⚡ 1-Minute Intel Brief</div>
+        <div class="step-desc">Aaj ka Sanskrit/Hindi shortcut + Us din ka single magic word (e.g., Day 1: MAU, Day 2: MANA).</div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-box" style="border-top-color: var(--gold);">
+        <div class="step-num">STAGE 02 (3-8 MIN)</div>
+        <div class="step-name">🃏 1:1 Vault Flashcards</div>
+        <div class="step-desc">DLI + Peace Corps ke exact words. Likha hua aur audio 100% match. Devanagari Hindi + Tap to listen.</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-box" style="border-top-color: var(--emerald);">
+        <div class="step-num">STAGE 03 (8-12 MIN)</div>
+        <div class="step-name">💬 Dialogue Reflex</div>
+        <div class="step-desc">Real native ke sath 2-way exchange (WhatsApp/Audio bubble). Aapka role play audio ke sath.</div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-box" style="border-top-color: var(--purple);">
+        <div class="step-num">STAGE 04 (12-15 MIN)</div>
+        <div class="step-name">🎧 DLI Audio Stream</div>
+        <div class="step-desc">Us din ka specific 2-minute DLI Military tape background audio review. 1-click 'Day Complete' button.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 1 vs Day 2 Comparison -->
+  <div class="days-grid">
+
+    <!-- Day 1 Module Breakdown -->
+    <div class="day-col">
+      <div class="day-title-bar">
+        <div>
+          <h3 style="font-size: 1.15rem; color: var(--accent);">Day 1: First Contact & Identity</h3>
+          <div style="font-size: 0.78rem; color: var(--dim);">पहचान, अभिवादन और 7 मूल शब्द</div>
+        </div>
+        <span class="day-pill pill-green">READY / LIVE</span>
+      </div>
+
+      <div class="module-list">
+        <div class="mod-item">
+          <div class="mod-icon">📘</div>
+          <div>
+            <div class="mod-title">Pronunciation Guide Breakdown</div>
+            <div class="mod-subtitle">Selamat, Cuti, Buku, Mau, Air (5 exact flashcards)</div>
+          </div>
+        </div>
+
+        <div class="mod-item">
+          <div class="mod-icon">📖</div>
+          <div>
+            <div class="mod-title">DLI M1L1 Flashcards (Pages 10-11)</div>
+            <div class="mod-subtitle">Apa, Satu, Bayar, Empat, Beli, Sore, Sate, Tiga, Lima</div>
+          </div>
+        </div>
+
+        <div class="mod-item">
+          <div class="mod-icon">📗</div>
+          <div>
+            <div class="mod-title">Peace Corps Buku 1 (Pelajaran 1)</div>
+            <div class="mod-subtitle">Jono & Daniel conversation: "Maaf, nama Anda siapa?"</div>
+          </div>
+        </div>
+
+        <div class="mod-item">
+          <div class="mod-icon">🎧</div>
+          <div>
+            <div class="mod-title">DLI Military Tape</div>
+            <div class="mod-subtitle">DLI Student Track 1 (Lesson 1 speed listening)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 Module Breakdown -->
+    <div class="day-col day2">
+      <div class="day-title-bar">
+        <div>
+          <h3 style="font-size: 1.15rem; color: var(--gold);">Day 2: Tactical Navigation & Directions</h3>
+          <div style="font-size: 0.78rem; color: var(--dim);">रास्ता, दिशाएं और टैक्सी/Gojek मूवमेंट</div>
+        </div>
+        <span class="day-pill pill-blue">NEXT MISSION</span>
+      </div>
+
+      <div class="module-list">
+        <div class="mod-item">
+          <div class="mod-icon">🧭</div>
+          <div>
+            <div class="mod-title">The "MANA" (कहाँ) Formula</div>
+            <div class="mod-subtitle">Di mana (कहाँ), Ke mana (किधर), Dari mana (कहाँ से)</div>
+          </div>
+        </div>
+
+        <div class="mod-item">
+          <div class="mod-icon">📖</div>
+          <div>
+            <div class="mod-title">DLI M1L2 Flashcards (Movement)</div>
+            <div class="mod-subtitle">Kiri (बाएं), Kanan (दाएं), Lurus (सीधे), Dekat (पास), Jauh (दूर)</div>
+          </div>
+        </div>
+
+        <div class="mod-item">
+          <div class="mod-icon">📗</div>
+          <div>
+            <div class="mod-title">Peace Corps Pelajaran 11 (Direction)</div>
+            <div class="mod-subtitle">Gojek/Driver dialogue: "Tolong berhenti di sini!" (यहाँ रोकिए)</div>
+          </div>
+        </div>
+
+        <div class="mod-item">
+          <div class="mod-icon">🎧</div>
+          <div>
+            <div class="mod-title">DLI Military Tape</div>
+            <div class="mod-subtitle">DLI Student Track 2 (Lesson 2 street navigation drill)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Navigation Bar Mockup -->
+  <div class="nav-bar-showcase">
+    <div style="font-size: 0.95rem; font-weight: 700; color: #fff;">
+      🎮 Player Bottom Navigation Bar (Yeh har screen par niche fix rahega):
+    </div>
+    <div style="font-size: 0.8rem; color: var(--dim); margin-top: 2px;">
+      Aap bina mouse chhuye sirf Next / Previous ya keyboard se pura din complete kar sakte hain:
+    </div>
+
+    <div class="nav-strip">
+      <button class="btn-demo">◀ Previous Day</button>
+      <div style="text-align: center;">
+        <div style="font-weight: 800; color: var(--accent); font-size: 0.95rem;">DAY 01 : IDENTITY PROTOCOL</div>
+        <div style="font-size: 0.75rem; color: var(--dim);">Progress: 3 / 4 Stages Complete (75%)</div>
+      </div>
+      <button class="btn-demo primary">Next: Day 2 ➔</button>
+    </div>
+  </div>
+
+  <!-- Quick Links to Live Views -->
+  <div class="bottom-links">
+    <a class="bottom-btn" href="/vault">🃏 Open 1:1 Vault Flashcards</a>
+    <a class="bottom-btn" href="/spy">🕶️ Open Spy Desk</a>
+    <a class="bottom-btn" href="/easy">👶 Open Bachho Jaisa View</a>
+  </div>
+
+</div>
+
+</body>
+</html>

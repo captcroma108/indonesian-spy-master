@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ CIA TACTICAL OPERATIVE: BAHASA INDONESIA (30-DAY CRASH)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06090e;
+    --card: #0d131f;
+    --border: #1a2638;
+    --border-glow: #0284c7;
+    --accent: #38bdf8;
+    --tactical-green: #10b981;
+    --tactical-red: #ef4444;
+    --gold: #fbbf24;
+    --text: #f1f5f9;
+    --dim: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    padding-bottom: 70px;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .hindi, .devanagari { font-family: 'Noto Sans Devanagari', 'Mangal', sans-serif !important; }
+
+  header {
+    background: #090e17;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .hud-tag {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--tactical-green);
+    border: 1px solid var(--tactical-green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Mission Status HUD */
+  .hud-panel {
+    background: linear-gradient(135deg, #0d1524, #080d16);
+    border: 1px solid var(--border-glow);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hud-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hud-label { font-size: 0.72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; }
+  .hud-value { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+
+  /* Tactical Micro-Modules */
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .module-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .source-tag {
+    font-size: 0.72rem;
+    background: #142033;
+    border: 1px solid #1f324d;
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* Spy Grid Cards */
+  .tactical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .tactical-cell {
+    background: #090e17;
+    border: 1px solid #162233;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tactical-cell:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    background: #0e1724;
+  }
+  .cell-text { flex: 1; padding-right: 10px; }
+  .indo-word { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+  .hindi-pron { font-size: 0.95rem; font-weight: 700; color: var(--gold); }
+  .eng-intel { font-size: 0.78rem; color: var(--dim); margin-top: 2px; }
+
+  .btn-audio-mini {
+    background: #0284c7;
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .btn-audio-mini:active { transform: scale(0.92); }
+
+  /* Audio Snippet Streamer */
+  .audio-strip {
+    background: #060a12;
+    border: 1px dashed #0284c7;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .audio-strip-info { font-size: 0.85rem; color: var(--text); }
+  .audio-strip-sub { font-size: 0.75rem; color: var(--dim); }
+  audio { height: 32px; max-width: 300px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <span style="font-size: 1.2rem;">🕶️</span>
+    <h1 style="font-size: 1.15rem; color: var(--accent); font-weight: 700;">CIA OPERATIVE DESK: INDONESIA</h1>
+  </div>
+  <span class="hud-tag">STATUS: ACTIVE DRILL</span>
+</header>
+
+<div class="container">
+
+  <!-- HUD STATUS BAR -->
+  <div class="hud-panel mono">
+    <div class="hud-stat">
+      <span class="hud-label">Vault Digest</span>
+      <span class="hud-value">3 Books & 190 Audios</span>
+    </div>
+    <div class="hud-stat">
+      <span class="hud-label">Method</span>
+      <span class="hud-value" style="color: var(--tactical-green);">Child-Easy + Spy Reflex</span>
+    </div>
+    <div class="hud-stat">
+      <span class="hud-label">Phonetics</span>
+      <span class="hud-value" style="color: var(--gold);">Devanagari Hindi Fix</span>
+    </div>
+    <div class="hud-stat">
+      <span class="hud-label">Daily Time</span>
+      <span class="hud-value">15 Mins Sprint</span>
+    </div>
+  </div>
+
+  <!-- MODULE 1: INTERROGATION PROTOCOL (5W1H) -->
+  <div class="module-card">
+    <div class="module-top">
+      <div class="module-title">
+        <span style="color: var(--tactical-red);">🎯 Sector 1:</span> Interrogation & Field Inquiries (पूछताछ)
+      </div>
+      <span class="source-tag">Decoded from: DLI Lesson 1 & Peace Corps Buku 1</span>
+    </div>
+    <p style="font-size: 0.82rem; color: var(--dim);">
+      Bina grammar ke 5 sawaal jo field me turant info nikalte hain. Tap karke native audio suniye:
+    </p>
+
+    <div class="tactical-grid">
+      <!-- 1 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_siapa_itu.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Siapa itu?</div>
+          <div class="hindi-pron devanagari">[ सियापा इतु? ]</div>
+          <div class="eng-intel">Who is that? (वह कौन है?)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+
+      <!-- 2 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_di_mana_uangnya.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Di mana uangnya?</div>
+          <div class="hindi-pron devanagari">[ दि माना उआंग-न्या? ]</div>
+          <div class="eng-intel">Where is the money? (पैसे कहाँ हैं?)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+
+      <!-- 3 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_berapa_banyak.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Berapa banyak orang?</div>
+          <div class="hindi-pron devanagari">[ बरापा बान्याक ओरांग? ]</div>
+          <div class="eng-intel">How many people? (वहाँ कितने लोग हैं?)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+
+      <!-- 4 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_kapan_kereta.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Kapan kereta tiba?</div>
+          <div class="hindi-pron devanagari">[ कापान करेता तीबा? ]</div>
+          <div class="eng-intel">When does train arrive? (ट्रेन कब आएगी?)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2: COVER IDENTITY & EXTRACTION -->
+  <div class="module-card">
+    <div class="module-top">
+      <div class="module-title">
+        <span style="color: var(--tactical-green);">🛡️ Sector 2:</span> Cover Identity & Checkpoint Defense (पहचान)
+      </div>
+      <span class="source-tag">Decoded from: Hello Indonesia & DLI M1L1</span>
+    </div>
+    <p style="font-size: 0.82rem; color: var(--dim);">
+      Agar airport, checkpoint ya local police roke toh bina hichkichaye 2 second me javab:
+    </p>
+
+    <div class="tactical-grid">
+      <!-- 1 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_turis_india.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Saya turis dari India</div>
+          <div class="hindi-pron devanagari">[ साया तुरिस दारी इंडिया ]</div>
+          <div class="eng-intel">I am a tourist from India (मैं भारत से पर्यटक हूँ)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+
+      <!-- 2 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_tidak_senjata.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Saya tidak bawa senjata</div>
+          <div class="hindi-pron devanagari">[ साया तिदाक बावा सन्जाता ]</div>
+          <div class="eng-intel">I carry no weapons (Senjata = 'शस्त्र'/हथियार)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+
+      <!-- 3 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_cepat_belok.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Cepat! Belok kiri!</div>
+          <div class="hindi-pron devanagari">[ चपात! बेलोक किरी! ]</div>
+          <div class="eng-intel">Fast! Turn left! (जल्दी! बाएं मुड़ो!)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+
+      <!-- 4 -->
+      <div class="tactical-cell" onclick="playAudio('/native-audio/spy_jangan_bicara.mp3')">
+        <div class="cell-text">
+          <div class="indo-word">Jangan bicara! Diam!</div>
+          <div class="hindi-pron devanagari">[ जांगान बिचारा! दियाम! ]</div>
+          <div class="eng-intel">Don't talk! Quiet! (मत बोलो! शांत रहो!)</div>
+        </div>
+        <button class="btn-audio-mini">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 3: DLI MILITARY AUDIO MICRO-PORTION -->
+  <div class="module-card">
+    <div class="module-top">
+      <div class="module-title">
+        <span style="color: var(--accent);">🎧 Sector 3:</span> DLI Military Audio Micro-Cut (Audio Stream)
+      </div>
+      <span class="source-tag">Direct Local Stream: Track 1</span>
+    </div>
+    <div class="audio-strip">
+      <div>
+        <div class="audio-strip-info mono">📡 DLI Military Audio Track 1 (Lesson 1 Drill)</div>
+        <div class="audio-strip-sub">US Defense Language Institute Official Tactical Tape</div>
+      </div>
+      <audio controls preload="metadata">
+        <source src="/dli-audio/DLI%20Indonesian%20-%20Track%201.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+
+  <!-- NAVIGATION LINKS -->
+  <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+    <a href="/easy" style="background: #142033; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.85rem;">
+      👶 Switch to Bachho Jaisa View
+    </a>
+    <a href="/day1" style="background: #1e293b; border: 1px solid #334155; color: white; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.85rem;">
+      📖 Open Day 1 Master Hub
+    </a>
+  </div>
+
+</div>
+
+<!-- Audio Player -->
+<audio id="spyAudio" preload="auto"></audio>
+
+<script>
+const player = document.getElementById('spyAudio');
+function playAudio(src) {
+  player.src = src;
+  player.currentTime = 0;
+  player.play().catch(e => console.log('Audio playback error:', e));
+}
+</script>
+
+</body>
+</html>

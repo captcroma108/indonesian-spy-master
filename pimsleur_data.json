@@ -1,0 +1,1002 @@
+{
+  "audioMap": {
+    "1": "2_5420097699322022172.mp3",
+    "2": "2_5420097699322022174.mp3",
+    "3": "2_5420097699322022178.mp3",
+    "4": "2_5420097699322022185.mp3",
+    "5": "2_5420097699322022254.mp3",
+    "6": "2_5420097699322022255.mp3",
+    "7": "2_5420097699322022257.mp3",
+    "8": "2_5420097699322022259.mp3",
+    "9": "2_5420097699322022261.mp3",
+    "10": "2_5420097699322022262.mp3",
+    "11": "2_5420097699322022263.mp3",
+    "12": "2_5420097699322022265.mp3",
+    "13": "2_5420097699322022267.mp3",
+    "14": "2_5420097699322022268.mp3",
+    "15": "2_5420097699322022271.mp3",
+    "16": "2_5420097699322022272.mp3",
+    "17": "2_5420097699322022273.mp3",
+    "18": "2_5420097699322022276.mp3",
+    "19": "2_5420097699322022277.mp3",
+    "20": "2_5420097699322022278.mp3",
+    "21": "2_5420097699322022283.mp3",
+    "22": "2_5420097699322022285.mp3",
+    "23": "2_5420097699322022286.mp3",
+    "24": "2_5420097699322022289.mp3",
+    "25": "2_5420097699322022337.mp3",
+    "26": "2_5420097699322022338.mp3",
+    "27": "2_5420097699322022340.mp3",
+    "28": "2_5420097699322022347.mp3",
+    "29": "2_5420097699322022352.mp3",
+    "30": "2_5420097699322022354.mp3"
+  },
+  "drills": {
+    "1": [
+      {
+        "en": "Excuse me, sir! (ध्यान आकर्षित करना)",
+        "indo": "Permisi, Pak!",
+        "hi": "पेरमीसी, पाक!",
+        "hook": "Permisi = Excuse me. Pak = Sir (Bapak)."
+      },
+      {
+        "en": "Do you understand English?",
+        "indo": "Apakah Anda mengerti bahasa Inggris?",
+        "hi": "आपाकाह आन्दा मंगेरती बाहासा इंग्रिस?",
+        "hook": "Mengerti = समझना. Bahasa = भाषा (संस्कृत)."
+      },
+      {
+        "en": "No, I don't understand.",
+        "indo": "Tidak, saya tidak mengerti.",
+        "hi": "तीदाक, साया तीदाक मंगेरती.",
+        "hook": "Tidak = नहीं. Saya = मैं."
+      },
+      {
+        "en": "I understand a little Indonesian.",
+        "indo": "Saya mengerti sedikit bahasa Indonesia.",
+        "hi": "साया मंगेरती सेदीकीत बाहासा इंडोनेशिया.",
+        "hook": "Sedikit = थोड़ा सा."
+      },
+      {
+        "en": "Are you an American?",
+        "indo": "Apakah Anda orang Amerika?",
+        "hi": "आपाकाह आन्दा ओरांग अमेरीका?",
+        "hook": "Orang = व्यक्ति/लोग."
+      },
+      {
+        "en": "Yes, I am American.",
+        "indo": "Ya, saya orang Amerika.",
+        "hi": "या, साया ओरांग अमेरीका.",
+        "hook": "Ya = हाँ."
+      }
+    ],
+    "2": [
+      {
+        "en": "Good morning, Miss!",
+        "indo": "Selamat pagi, Nona!",
+        "hi": "सलामात पागी, नोना!",
+        "hook": "Nona = Miss / Young lady."
+      },
+      {
+        "en": "How are you? (Literal: What news?)",
+        "indo": "Apa kabar?",
+        "hi": "आपा काबार?",
+        "hook": "Kabar = ख़बर (News)."
+      },
+      {
+        "en": "I am fine, thank you.",
+        "indo": "Kabar baik, terima kasih.",
+        "hi": "काबार बाईक, तरीमा कासीह.",
+        "hook": "Baik = अच्छा/बढ़िया."
+      },
+      {
+        "en": "Where is Jalan Sudirman?",
+        "indo": "Di mana Jalan Sudirman?",
+        "hi": "दी माना जालान सुदीरमान?",
+        "hook": "Di mana = कहाँ. Jalan = सड़क/मार्ग."
+      },
+      {
+        "en": "It's over there.",
+        "indo": "Di sana.",
+        "hi": "दी साना.",
+        "hook": "Di sini = यहाँ, Di sana = वहाँ."
+      }
+    ],
+    "3": [
+      {
+        "en": "I want to eat something.",
+        "indo": "Saya mau makan sesuatu.",
+        "hi": "साया माउ माकान सेसुआतू.",
+        "hook": "Makan = खाना. Sesuatu = कुछ."
+      },
+      {
+        "en": "Do you want to drink tea or coffee?",
+        "indo": "Mau minum teh atau kopi?",
+        "hi": "माउ मिनुम तेह आताउ कोपी?",
+        "hook": "Minum = पीना. Atau = या (Or)."
+      },
+      {
+        "en": "I want to drink water, please.",
+        "indo": "Saya mau minum air.",
+        "hi": "साया माउ मिनुम आइर.",
+        "hook": "Air = पानी."
+      },
+      {
+        "en": "Where is a good restaurant?",
+        "indo": "Di mana ada restoran yang bagus?",
+        "hi": "दी माना आदा रेस्टोरान यांग बागूस?",
+        "hook": "Bagus = अच्छा/शानदार."
+      },
+      {
+        "en": "At the hotel.",
+        "indo": "Di hotel.",
+        "hi": "दी होटेल.",
+        "hook": "Di = पर/में (In/At)."
+      }
+    ],
+    "4": [
+      {
+        "en": "What would you like to buy?",
+        "indo": "Mau beli apa?",
+        "hi": "माउ बेली आपा?",
+        "hook": "Beli = खरीदना. Apa = क्या."
+      },
+      {
+        "en": "I want to buy a cold drink.",
+        "indo": "Saya mau beli minuman dingin.",
+        "hi": "साया माउ बेली मिनुमान डींगीन.",
+        "hook": "Dingin = ठंडा."
+      },
+      {
+        "en": "How much is this?",
+        "indo": "Berapa harganya ini?",
+        "hi": "बेरापा हारगा-न्या इनी?",
+        "hook": "Harga = मूल्य (संस्कृत अर्घ/अर्घ्य)."
+      },
+      {
+        "en": "Ten thousand Rupiah.",
+        "indo": "Sepuluh ribu rupiah.",
+        "hi": "सेपुलूह रीबू रूपियाह.",
+        "hook": "Ribu = हज़ार. Rupiah = रूपया."
+      },
+      {
+        "en": "Too expensive! Can it be cheaper?",
+        "indo": "Terlalu mahal! Bisa kurang?",
+        "hi": "तेरलालू माहाल! बीसा कुरांग?",
+        "hook": "Mahal = महँगा. Kurang = कम."
+      }
+    ],
+    "5": [
+      {
+        "en": "Where are you going now?",
+        "indo": "Mau ke mana sekarang?",
+        "hi": "माउ के माना सेकारांग?",
+        "hook": "Ke mana = किधर. Sekarang = अभी/अब."
+      },
+      {
+        "en": "I am going to the market.",
+        "indo": "Saya mau ke pasar.",
+        "hi": "साया माउ के पासार.",
+        "hook": "Pasar = बाज़ार."
+      },
+      {
+        "en": "With whom are you going?",
+        "indo": "Sama siapa ke sana?",
+        "hi": "सामा सियापा के साना?",
+        "hook": "Sama = साथ (Hindi समान). Siapa = कौन."
+      },
+      {
+        "en": "With my wife/husband.",
+        "indo": "Dengan istri / suami saya.",
+        "hi": "देंगान इस्त्री / सुआमी साया.",
+        "hook": "Istri = स्त्री (संस्कृत). Suami = स्वामी (संस्कृत)."
+      },
+      {
+        "en": "See you later!",
+        "indo": "Sampai jumpa lagi!",
+        "hi": "साम्पाई जुम्पा लागी!",
+        "hook": "Sampai = तक. Jumpa = मिलना."
+      }
+    ],
+    "6": [
+      {
+        "en": "Core drill for Time & Routine (Waktu & Rutinitas): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "7": [
+      {
+        "en": "Core drill for Calendar & Planning (Rencana Kalender): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "8": [
+      {
+        "en": "Core drill for Dining & Warung Ordering (Pesan Makan): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "9": [
+      {
+        "en": "Core drill for Bargaining Tactics (Tawar Menawar): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "10": [
+      {
+        "en": "Core drill for Street Navigation & Directions (Arah Jalan): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "11": [
+      {
+        "en": "Core drill for Taxi & Ride Hailing (Pesan Ojek/Taksi): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "12": [
+      {
+        "en": "Core drill for Train & Airport Transit (Stasiun & Bandara): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "13": [
+      {
+        "en": "Core drill for Social Pleasantries & Small Talk (Bincang Santai): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "14": [
+      {
+        "en": "Core drill for Weather & Travel Plans (Cuaca & Bepergian): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "15": [
+      {
+        "en": "Core drill for Medical & Body Emergencies (Kesehatan & Dokter): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "16": [
+      {
+        "en": "Core drill for Hotel Check-in & Requests (Kamar Hotel): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "17": [
+      {
+        "en": "Core drill for Money, ATM & Currency Exchange (Uang & ATM): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "18": [
+      {
+        "en": "Core drill for Phone Calls & Appointments (Telepon & Janji): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "19": [
+      {
+        "en": "Core drill for Family & Relationships (Keluarga & Sahabat): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "20": [
+      {
+        "en": "Core drill for Work & Professional Office (Pekerjaan & Kantor): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "21": [
+      {
+        "en": "Core drill for Shopping Clothes & Sizes (Belanja & Ukuran): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "22": [
+      {
+        "en": "Core drill for Hobbies, Weekend & Sports (Hobi & Olahraga): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "23": [
+      {
+        "en": "Core drill for Feelings, Opinions & Likes (Pendapat & Rasa): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "24": [
+      {
+        "en": "Core drill for Home, Kitchen & Cleaning (Rumah & Dapur): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "25": [
+      {
+        "en": "Core drill for City Life vs Village Travel (Kota & Desa): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "26": [
+      {
+        "en": "Core drill for Indonesian Celebrations & Customs (Budaya): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "27": [
+      {
+        "en": "Core drill for Formal vs Slang Speech (Bahasa Gaul): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "28": [
+      {
+        "en": "Core drill for Expressing Needs & Urgent Tasks (Kebutuhan Penting): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "29": [
+      {
+        "en": "Core drill for Negotiating Business Deals (Negosiasi Bisnis): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ],
+    "30": [
+      {
+        "en": "Core drill for Deep Fluency Master Reflex (Refleks Lancar): I understand this well.",
+        "indo": "Saya mengerti ini dengan baik.",
+        "hi": "साया मंगेरती इनी देंगान बाईक.",
+        "hook": "Dengan baik = अच्छी तरह से."
+      },
+      {
+        "en": "Can you speak more slowly, please?",
+        "indo": "Bisa bicara lebih lambat, tolong?",
+        "hi": "बीसा बीचारा लेबीह लामबात, तोलोंग?",
+        "hook": "Bicara = विचार/बोलना (संस्कृत). Lambat = धीमे."
+      },
+      {
+        "en": "What does that word mean?",
+        "indo": "Apa artinya kata itu?",
+        "hi": "आपा आरती-न्या काता ईतू?",
+        "hook": "Arti = अर्थ (संस्कृत). Kata = शब्द (कथा)."
+      },
+      {
+        "en": "I want to practice Indonesian every day.",
+        "indo": "Saya mau latihan bahasa Indonesia setiap hari.",
+        "hi": "साया माउ लातीहान बाहासा इंडोनेशिया सेतियाप हारी.",
+        "hook": "Latihan = अभ्यास. Setiap hari = प्रति-दिन."
+      },
+      {
+        "en": "Thank you for helping me learn.",
+        "indo": "Terima kasih sudah membantu saya belajar.",
+        "hi": "तरीमा कासीह सूदाह मेमबान्तु साया बेलाजार.",
+        "hook": "Membantu = मदद. Belajar = सीखना."
+      }
+    ]
+  }
+}

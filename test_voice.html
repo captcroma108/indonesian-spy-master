@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test Voice</title></head>
+<body>
+<div id="voices"></div>
+<script>
+window.speechSynthesis.onvoiceschanged = () => {
+  const voices = window.speechSynthesis.getVoices();
+  const idVoices = voices.filter(v => v.lang.startsWith('id') || v.name.toLowerCase().includes('indonesia'));
+  document.getElementById('voices').innerHTML = `
+    <h3>Total voices: ${voices.length}</h3>
+    <h4>Indonesian voices: ${idVoices.length}</h4>
+    <ul>${voices.map(v => `<li>${v.name} (${v.lang})</li>`).join('')}</ul>
+  `;
+};
+</script>
+</body>
+</html>

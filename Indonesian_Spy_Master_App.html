@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indonesian 30-Day CIA Spy Course (Bahasa Indonesia with Hindi Pronunciation)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #334155;
+    --accent: #38bdf8;
+    --accent-gold: #fbbf24;
+    --accent-green: #34d399;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
+  header { background: #0b1120; border-bottom: 1px solid var(--border); padding: 18px 20px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+  .badge { background: #e11d48; color: white; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
+
+  .intro-card { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--accent); border-radius: 12px; padding: 18px; margin-bottom: 22px; }
+  .intro-card h2 { color: var(--accent-gold); font-size: 1.1rem; margin-bottom: 8px; }
+  .intro-card p { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; scrollbar-width: none; }
+  .tabs button { background: var(--card); border: 1px solid var(--border); color: var(--text-muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; font-size: 0.88rem; transition: 0.2s; }
+  .tabs button.active { background: var(--accent); color: #0f172a; font-weight: 600; border-color: var(--accent); }
+
+  .day-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 12px; }
+  .day-header h3 { font-size: 1.2rem; color: var(--accent-gold); }
+  .day-badge { background: #0284c7; color: white; padding: 3px 9px; border-radius: 6px; font-size: 0.75rem; }
+
+  .phrase-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; transition: transform 0.15s; }
+  .phrase-card:hover { border-color: var(--card-hover); }
+  .row-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .indo-text { font-size: 1.25rem; font-weight: 700; color: #38bdf8; }
+  .btn-speak { background: #0369a1; border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .btn-speak:active { transform: scale(0.92); }
+  
+  .hindi-pron { font-size: 1.05rem; font-weight: 600; color: var(--accent-gold); }
+  .meaning { font-size: 0.92rem; color: var(--text-muted); }
+  .tactical-tip { background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--accent); padding: 6px 10px; border-radius: 4px; font-size: 0.8rem; color: #cbd5e1; margin-top: 4px; }
+
+  .dli-section { background: #091322; border: 1px dashed #38bdf8; border-radius: 10px; padding: 16px; margin-top: 24px; }
+  .dli-section h3 { color: var(--accent); margin-bottom: 10px; font-size: 1rem; }
+  .dli-files { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* Bottom status */
+  .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #09101d; border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-around; font-size: 0.8rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>CIA Spy Method: Bahasa Indonesia 🇮🇩</h1>
+    <div style="font-size: 0.78rem; color: var(--text-muted);">30-Day High-Speed Speaking Course</div>
+  </div>
+  <span class="badge">100% Offline Ready</span>
+</header>
+
+<div class="container">
+  <div class="intro-card">
+    <h2>🇮🇩 Mission Briefing: Hindi Phonetic Formula</h2>
+    <p>Indonesian bhasha me <b>koi tenses nahi badalte</b>, <b>koi genders nahi</b> aur <b>har akshar waisa hi bola jata hai jaise likha hai</b> bilkul Hindi ki tarah! Har word ke aage <b>[🔊]</b> button dabayein, phone ka speaker native accent me bolega.</p>
+  </div>
+
+  <!-- Day Tabs -->
+  <div class="tabs" id="dayTabs"></div>
+
+  <!-- Active Day Content -->
+  <div id="dayContent"></div>
+
+  <!-- Vault Audio Reference -->
+  <div class="dli-section">
+    <h3>📁 Defense Language Institute (DLI) Offline Vault Status</h3>
+    <div class="dli-files">
+      ✅ <b>Total Files Downloaded:</b> 206 Files (~226 MB)<br>
+      🎧 <b>190 Military MP3 Audio Drills</b> saved in: <br>
+      <code>C:\Users\captc\Indonesian_Learning_Vault\DLI_Course\</code><br>
+      📖 <b>Peace Corps Buku 1, 2, 3 + Vocab Sheets</b> saved in: <br>
+      <code>C:\Users\captc\Indonesian_Learning_Vault\Peace_Corps\</code>
+    </div>
+  </div>
+</div>
+
+<div class="footer-bar">
+  <span>⚡ Spy Speed: 30 Days</span>
+  <span>🗣️ Base: Hindi Pronunciation</span>
+  <span>🔊 Native Offline TTS</span>
+</div>
+
+<script>
+const courseData = [
+  {
+    day: 1,
+    title: "Day 1: Identity & Survival Drill (पहचान और मूल शब्द)",
+    goal: "Apna naam, identity aur 'Saya mau' (Mujhe chahiye) pattern bolna.",
+    tacticalRule: "Indonesian me 'C' ko hamesha 'च' bolte hain. 'J' ko 'ज'.",
+    phrases: [
+      { id: "Halo, selamat pagi", hi: "हालो, सलामात पागी", en: "Hello, good morning (नमस्ते, शुभ प्रभात)", tip: "'Selamat' Sanskrit word se aaya hai." },
+      { id: "Nama saya...", hi: "नामा साया...", en: "My name is... (मेरा नाम ... है)", tip: "'Nama' bilkul Hindi jaisa hai!" },
+      { id: "Saya dari India", hi: "साया दारी इंडिया", en: "I am from India (मैं भारत से हूँ)", tip: "Dari = Se (From)" },
+      { id: "Saya mau air", hi: "साया माउ आइर", en: "I want water (मुझे पानी चाहिए)", tip: "Mau = Chahiye/Chahta hoon. Air = Paani." },
+      { id: "Terima kasih", hi: "तरीमा कासीह", en: "Thank you (धन्यवाद)", tip: "Jawab me bolte hain: 'Sama-sama' (You're welcome / समा-समा)" }
+    ]
+  },
+  {
+    day: 2,
+    title: "Day 2: Yes, No, Negation & Power Modal (हाँ, ना और सकना)",
+    goal: "Kisi bhi kaam ko 'Main kar sakta hoon' ya 'Nahi' bolna.",
+    tacticalRule: "'Tidak' verb/adjective ke aage lagta hai. 'Bisa' = Sakna (Can).",
+    phrases: [
+      { id: "Ya / Tidak", hi: "या / तिदाक", en: "Yes / No (हाँ / नहीं)", tip: "Colloquial me 'Nggak' (ंग्गाक) bhi bolte hain." },
+      { id: "Saya bisa bicara bahasa Indonesia sedikit", hi: "साया बिसा बिचारा बाहासा इंडोनेशिया सडिकित", en: "I can speak a little Indonesian (मैं थोड़ी इंडोनेशियाई बोल सकता हूँ)", tip: "Bisa = Can, Sedikit = Thoda" },
+      { id: "Saya tidak mengerti", hi: "साया तिदाक मंगरती", en: "I don't understand (मुझे समझ नहीं आया)", tip: "Mengerti = Samajhna" },
+      { id: "Tolong bicara pelan-pelan", hi: "तोलांग बिचारा पेलान-पेलान", en: "Please speak slowly (कृपया धीरे-धीरे बोलिए)", tip: "Tolong = Help / Please. Pelan = Dhire" },
+      { id: "Bisa tolong saya?", hi: "बिसा तोलांग साया?", en: "Can you help me? (क्या आप मेरी मदद कर सकते हैं?)", tip: "CIA Emergency Phrase" }
+    ]
+  },
+  {
+    day: 3,
+    title: "Day 3: Tactical Navigation & Street Movement (रास्ता और दिशाएं)",
+    goal: "Taxi, Gojek aur raste me directions poochna.",
+    tacticalRule: "Di mana = Kahan. Ke mana = Kidhar ko.",
+    phrases: [
+      { id: "Di mana toilet / hotel?", hi: "दि माना तोयलेत / होटेल?", en: "Where is the toilet / hotel? (टॉयलेट / होटल कहाँ है?)", tip: "Di mana = Kahan" },
+      { id: "Belok kiri / Belok kanan", hi: "बेलोक किरी / बेलोक कानान", en: "Turn left / Turn right (बाएं मुड़ो / दाएं मुड़ो)", tip: "Kiri = Left, Kanan = Right" },
+      { id: "Jalan lurus", hi: "जालान लुरुस", en: "Go straight (सीधे चलो)", tip: "Jalan = Rasta/Chalna, Lurus = Seedhe" },
+      { id: "Berhenti di sini, tolong", hi: "बरहंती दि सिनी, तोलांग", en: "Stop here, please (कृपया यहाँ रोकिए)", tip: "Di sini = Yahan (Here)" },
+      { id: "Berapa jauh dari sini?", hi: "बरापा जाउह दारी सिनी?", en: "How far from here? (यहाँ से कितनी दूर है?)", tip: "Jauh = Door (Far)" }
+    ]
+  },
+  {
+    day: 4,
+    title: "Day 4: Money, Market & Bargaining (रुपिया और मोल-भाव)",
+    goal: "Dukaan aur bazaar me daam poochna aur kam karwana.",
+    tacticalRule: "Berapa harganya = Kitne ka hai?",
+    phrases: [
+      { id: "Berapa harganya ini?", hi: "बरापा हारगा-न्या इनि?", en: "How much does this cost? (इसकी कीमत कितनी है?)", tip: "Harga = Price (Hindi: मूल्य)" },
+      { id: "Ini terlalu mahal!", hi: "इनि तरलालु माहाल!", en: "This is too expensive! (यह बहुत ज्यादा महंगा है!)", tip: "Mahal = Mehnga" },
+      { id: "Bisa kurang sedikit?", hi: "बिसा कुरांग सडिकित?", en: "Can you discount a little? (क्या थोड़ा कम कर सकते हैं?)", tip: "Kurang = Kam karna" },
+      { id: "Satu, dua, tiga, empat, lima", hi: "सातु, दुआ, तीगा, अम्पात, लीमा", en: "1, 2, 3, 4, 5 (एक, दो, तीन, चार, पांच)", tip: "Numbers DLI Audio Track 5 me drilled hain." },
+      { id: "Sepuluh ribu rupiah", hi: "सपुलुह रिबु रुपिया", en: "10,000 Rupiah (दस हजार रुपिया)", tip: "Ribu = Thousand (हजार)" }
+    ]
+  },
+  {
+    day: 5,
+    title: "Day 5: Food, Water & Ordering (खाना और रेस्टोरेंट)",
+    goal: "Warung (restaurant) me khana order karna aur teekha kam karwana.",
+    tacticalRule: "Pedas = Teekha (Spicy). Tidak pedas = Bina mirchi ka.",
+    phrases: [
+      { id: "Saya mau makan nasi goreng", hi: "साया माउ माकान नासी गोरेंग", en: "I want to eat fried rice (मुझे फ्राइड राइस खाना है)", tip: "Makan = Khana, Nasi = Chawal, Goreng = Fried" },
+      { id: "Tolong jangan terlalu pedas", hi: "तोलांग जांगान तरलालु पदास", en: "Please don't make it too spicy (कृपया ज्यादा तीखा मत बनाना)", tip: "Jangan = Mat (Don't), Pedas = Teekha" },
+      { id: "Minta air minum satu", hi: "मिन्ता आइर मिनुम सातु", en: "One drinking water please (एक पीने का पानी दीजिए)", tip: "Minta = Mangna / Give me" },
+      { id: "Enak sekali!", hi: "एनाक सकाली!", en: "Very delicious! (बहुत स्वादिष्ट है!)", tip: "Sekali = Bahut zyada" },
+      { id: "Minta bon / tagihan", hi: "मिन्ता बोन / तागिहान", en: "Bill please (बिल दीजिए)", tip: "Khana khane ke baad bill maangna." }
+    ]
+  },
+  {
+    day: 6,
+    title: "Day 6: Time, Past & Future Formula (समय और काल का सीक्रेट)",
+    goal: "Bina koi verb badle Past, Present aur Future bolna.",
+    tacticalRule: "SUDAH = Ho gaya (Past), AKAN = Hoga (Future), SEDANG = Kar raha hoon (Continuous). Verb hamesha SAME rehta hai!",
+    phrases: [
+      { id: "Saya sudah makan", hi: "साया सुदाह माकान", en: "I have eaten (मैंने खाना खा लिया)", tip: "Sudah = Kar liya (Past)" },
+      { id: "Saya belum makan", hi: "साया बलुम माकान", en: "I haven't eaten yet (मैंने अभी तक नहीं खाया)", tip: "Belum = Abhi nahi (Not yet)" },
+      { id: "Saya akan pergi besok", hi: "साया आकान परगी बसोक", en: "I will go tomorrow (मैं कल जाऊंगा)", tip: "Akan = Karunga, Besok = Kal (Tomorrow)" },
+      { id: "Saya sedang belajar", hi: "साया सदांग बलाजार", en: "I am studying right now (मैं अभी पढ़ाई कर रहा हूँ)", tip: "Sedang = Continuous action" },
+      { id: "Kemarin, hari ini, besok", hi: "कमारिन, हारी इनि, बसोक", en: "Yesterday, today, tomorrow (कल, आज, आने वाला कल)", tip: "Core time anchors" }
+    ]
+  },
+  {
+    day: 7,
+    title: "Day 7: The Master Connector Drill (वाक्य जोड़ने का जादू)",
+    goal: "Lambi baatcheet ke liye sentence connect karna.",
+    tacticalRule: "Tapi = Lekin, Karena = Kyunki, Kalau = Agar/If, Jadi = Toh/Isliye.",
+    phrases: [
+      { id: "Saya mau beli ini, tapi tidak ada uang", hi: "साया माउ बली इनि, तापी तिदाक आदा उआंग", en: "I want to buy this, but have no money (मैं यह खरीदना चाहता हूँ, लेकिन पैसे नहीं हैं)", tip: "Tapi = Lekin, Uang = Paise" },
+      { id: "Saya senang karena Anda ramah", hi: "साया सनांग कारेना आन्दा रामाह", en: "I am happy because you are friendly (मुझे खुशी हुई क्योंकि आप बहुत मिलनसार हैं)", tip: "Karena = Kyunki, Ramah = Friendly" },
+      { id: "Kalau bisa, saya mau sekarang", hi: "कालाउ बिसा, साया माउ सकारांग", en: "If possible, I want it now (अगर हो सके, तो मुझे अभी चाहिए)", tip: "Kalau = Agar, Sekarang = Abhi" },
+      { id: "Sampai jumpa lagi!", hi: "साम्पाई जुम्पा लागी!", en: "See you again! (फिर मिलेंगे!)", tip: "Sampai = Tak, Jumpa = Milna, Lagi = Dobara" }
+    ]
+  }
+];
+
+let activeDay = 1;
+
+function renderTabs() {
+  const tabsContainer = document.getElementById('dayTabs');
+  tabsContainer.innerHTML = courseData.map(d => `
+    <button class="${d.day === activeDay ? 'active' : ''}" onclick="selectDay(${d.day})">
+      Day ${d.day}
+    </button>
+  `).join('');
+}
+
+function selectDay(dayNum) {
+  activeDay = dayNum;
+  renderTabs();
+  renderContent();
+}
+
+function speakIndo(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'id-ID'; // Indonesian accent
+    utter.rate = 0.85; // slightly slower for crisp spy listening
+    window.speechSynthesis.speak(utter);
+  } else {
+    alert("TTS not supported on this browser.");
+  }
+}
+
+function renderContent() {
+  const day = courseData.find(d => d.day === activeDay);
+  const container = document.getElementById('dayContent');
+  
+  container.innerHTML = `
+    <div class="day-header">
+      <h3>${day.title}</h3>
+      <span class="day-badge">Mission Day ${day.day}/30</span>
+    </div>
+
+    <div style="background: rgba(251, 191, 36, 0.1); border: 1px solid var(--accent-gold); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.88rem;">
+      🎯 <b>Goal:</b> ${day.goal}<br>
+      ⚡ <b>Tactical Rule:</b> ${day.tacticalRule}
+    </div>
+
+    ${day.phrases.map(p => `
+      <div class="phrase-card">
+        <div class="row-top">
+          <div class="indo-text">${p.id}</div>
+          <button class="btn-speak" title="Click to Hear Pronunciation" onclick="speakIndo('${p.id.replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+        <div class="hindi-pron">🗣️ [ ${p.hi} ]</div>
+        <div class="meaning">💡 ${p.en}</div>
+        ${p.tip ? `<div class="tactical-tip">📌 <b>Pro Tip:</b> ${p.tip}</div>` : ''}
+      </div>
+    `).join('')}
+  `;
+}
+
+renderTabs();
+renderContent();
+</script>
+
+</body>
+</html>

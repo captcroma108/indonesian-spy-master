@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 Master Training: First Contact & Identity Protocol 🇮🇩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090d16;
+    --card: #111a2d;
+    --card-border: #1e293b;
+    --card-hover: #1e2d4a;
+    --accent: #38bdf8;
+    --gold: #f59e0b;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --text: #f8fafc;
+    --text-dim: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 80px;
+  }
+  .hindi, .devanagari {
+    font-family: 'Noto Sans Devanagari', 'Mangal', sans-serif !important;
+  }
+
+  /* Sticky Top Bar */
+  header {
+    background: rgba(11, 17, 32, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 20px;
+  }
+  .header-content {
+    max-width: 950px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-title h1 {
+    font-size: 1.25rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .spy-badge {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Mission Briefing Card */
+  .mission-card {
+    background: linear-gradient(135deg, #131c2e, #0c1424);
+    border: 1px solid #0284c7;
+    border-radius: 14px;
+    padding: 20px 22px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .mission-card h2 {
+    color: var(--gold);
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mission-goals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .goal-pill {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .goal-pill span.icon { font-size: 1.1rem; }
+
+  /* Step Sections */
+  .step-section {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 12px;
+  }
+  .step-header h3 {
+    font-size: 1.15rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .step-time {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    background: #1e293b;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Audio Drills List */
+  .drill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 12px;
+  }
+  .drill-row {
+    background: #0d1525;
+    border: 1px solid #1c273c;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+  }
+  .drill-row:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    background: var(--card-hover);
+  }
+  .drill-text {
+    flex: 1;
+    padding-right: 12px;
+  }
+  .indo-phrase {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .hindi-pron {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .meaning {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .hinglish {
+    font-size: 0.82rem;
+    color: var(--emerald);
+    font-weight: 600;
+  }
+  .btn-play {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    transition: transform 0.1s;
+  }
+  .btn-play:active { transform: scale(0.92); }
+
+  /* Interactive Dialogue Box */
+  .dialogue-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .bubble {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .bubble.person-b {
+    flex-direction: row-reverse;
+  }
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0284c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .bubble.person-b .avatar {
+    background: #d97706;
+  }
+  .bubble-content {
+    background: #0d1525;
+    border: 1px solid #1c273c;
+    border-radius: 12px;
+    padding: 12px 16px;
+    max-width: 80%;
+  }
+  .bubble.person-b .bubble-content {
+    background: #141f33;
+    border-color: #273854;
+  }
+
+  /* DLI Audio & PDF Vault Integration */
+  .vault-resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .res-card {
+    background: #0a1120;
+    border: 1px dashed var(--accent);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .res-card h4 {
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .res-card p {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .res-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .res-btn:hover { background: #334155; }
+
+  /* Audio player style */
+  audio { width: 100%; border-radius: 6px; margin-top: 6px; }
+
+  /* Sticky Bottom Quick Drill Bar */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0b1120;
+    border-top: 1px solid var(--card-border);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+  }
+  .bar-info { font-size: 0.85rem; color: var(--text-dim); }
+  .btn-next-day {
+    background: var(--accent);
+    color: #090d16;
+    border: none;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="header-title">
+      <h1>🇮🇩 Indonesian Day 1: Identity & First Contact</h1>
+    </div>
+    <span class="spy-badge">DAY 1 OF 30</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. Mission Briefing -->
+  <div class="mission-card">
+    <h2>🎯 Mission Briefing: Day 1 Tactical Plan</h2>
+    <p style="color: var(--text-dim); font-size: 0.92rem;">
+      Day 1 ka maksad hai ki 30 minute ke andar aap kisi bhi Indonesian native se bina ruke apna naam batayein, unka naam poochein, greeting dein aur water/help maang sakein.
+    </p>
+    <div class="mission-goals">
+      <div class="goal-pill">
+        <span class="icon">🗣️</span>
+        <div><b>Phonetic Rule:</b> C = 'च', J = 'ज', G = 'ग'</div>
+      </div>
+      <div class="goal-pill">
+        <span class="icon">⚡</span>
+        <div><b>Power Word:</b> MAU (माउ = Mujhe chahiye)</div>
+      </div>
+      <div class="goal-pill">
+        <span class="icon">🎧</span>
+        <div><b>DLI Military Drill:</b> Track 1 Audio Practice</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Step 1: Core 7 Survival Power Phrases -->
+  <div class="step-section">
+    <div class="step-header">
+      <h3><span>🔥 Step 1: Seven Core Identity Phrases (7 पावर शब्द)</span></h3>
+      <span class="step-time">⏱️ 10 Minutes</span>
+    </div>
+    <p style="color: var(--text-dim); font-size: 0.88rem; margin-bottom: 14px;">
+      Har card ke samne <b>[🔊]</b> dabayein aur native voice sunkar Hindi aksharon ke sath 3 baar zor se repeat karein.
+    </p>
+
+    <div class="drill-grid">
+      <!-- Item 1 -->
+      <div class="drill-row">
+        <div class="drill-text">
+          <div class="indo-phrase">Halo, selamat pagi</div>
+          <div class="hindi-pron devanagari">[ हालो, सलामात पागी ]</div>
+          <div class="meaning">Hello, good morning (नमस्ते, शुभ प्रभात)</div>
+          <div class="hinglish">Subah ka namaste</div>
+        </div>
+        <button class="btn-play" onclick="playAudio('/native-audio/halo_selamat_pagi.mp3')">🔊</button>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="drill-row">
+        <div class="drill-text">
+          <div class="indo-phrase">Siapa nama Anda?</div>
+          <div class="hindi-pron devanagari">[ सियापा नामा आन्दा? ]</div>
+          <div class="meaning">What is your name? (आपका नाम क्या है?)</div>
+          <div class="hinglish">Aapka naam kya hai?</div>
+        </div>
+        <button class="btn-play" onclick="playAudio('/native-audio/siapa_nama_anda.mp3')">🔊</button>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="drill-row">
+        <div class="drill-text">
+          <div class="indo-phrase">Nama saya Rahul</div>
+          <div class="hindi-pron devanagari">[ नामा साया राहुल ]</div>
+          <div class="meaning">My name is Rahul (मेरा नाम राहुल है)</div>
+          <div class="hinglish">'Nama' = Sanskrit/Hindi naam jaisa</div>
+        </div>
+        <button class="btn-play" onclick="playAudio('/native-audio/nama_saya.mp3')">🔊</button>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="drill-row">
+        <div class="drill-text">
+          <div class="indo-phrase">Saya dari India</div>
+          <div class="hindi-pron devanagari">[ साया दारी इंडिया ]</div>
+          <div class="meaning">I am from India (मैं भारत से हूँ)</div>
+          <div class="hinglish">Dari = 'से' (From)</div>
+        </div>
+        <button class="btn-play" onclick="playAudio('/native-audio/saya_dari_india.mp3')">🔊</button>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="drill-row">
+        <div class="drill-text">
+          <div class="indo-phrase">Apa kabar? ➔ Kabar baik</div>
+          <div class="hindi-pron devanagari">[ आपा काबार? ➔ काबार बाइक ]</div>
+          <div class="meaning">How are you? ➔ Fine (आप कैसे हैं? ➔ सब ठीक)</div>
+          <div class="hinglish">Kabar = 'ख़बर'. Mast haal chal!</div>
+        </div>
+        <button class="btn-play" onclick="playAudio('/native-audio/apa_kabar.mp3')">🔊</button>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="drill-row">
+        <div class="drill-text">
+          <div class="indo-phrase">Saya mau air minum</div>
+          <div class="hindi-pron devanagari">[ साया माउ आइर मिनुम ]</div>
+          <div class="meaning">I want drinking water (मुझे पीने का पानी चाहिए)</div>
+          <div class="hinglish">Mau = Chahiye, Minum = Peena</div>
+        </div>
+        <button class="btn-play" onclick="playAudio('/native-audio/saya_mau_air_minum.mp3')">🔊</button>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="drill-row">
+        <div class="drill-text">
+          <div class="indo-phrase">Terima kasih ➔ Sama-sama</div>
+          <div class="hindi-pron devanagari">[ तरीमा कासीह ➔ समा-समा ]</div>
+          <div class="meaning">Thank you ➔ You are welcome (धन्यवाद ➔ स्वागत है)</div>
+          <div class="hinglish">Sama = 'समान' (Same to same)</div>
+        </div>
+        <button class="btn-play" onclick="playAudio('/native-audio/terima_kasih_banyak.mp3')">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Step 2: Real-Life Dialogue Simulation -->
+  <div class="step-section">
+    <div class="step-header">
+      <h3><span>💬 Step 2: Live Meeting Simulation (बातचीत का अभ्यास)</span></h3>
+      <span class="step-time">⏱️ 10 Minutes</span>
+    </div>
+    <p style="color: var(--text-dim); font-size: 0.88rem;">
+      Imagine karein aap Jakarta airport ya hotel me utre hain aur samne local officer/person <b>Budi</b> khada hai:
+    </p>
+
+    <div class="dialogue-box">
+      <!-- D1 -->
+      <div class="bubble person-a">
+        <div class="avatar">IND</div>
+        <div class="bubble-content">
+          <div style="font-size: 0.8rem; color: var(--accent); font-weight: bold;">Budi (Local Native):</div>
+          <div style="font-size: 1.05rem; font-weight: 700; margin-top: 2px;">Selamat pagi! Siapa nama Anda?</div>
+          <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ सलामात पागी! सियापा नामा आन्दा? ]</div>
+          <div style="font-size: 0.82rem; color: var(--text-dim); margin-top: 2px;">Good morning! Aapka naam kya hai?</div>
+        </div>
+        <button class="btn-play" style="width: 38px; height: 38px;" onclick="playAudio('/native-audio/dialog_1.mp3')">🔊</button>
+      </div>
+
+      <!-- D2 -->
+      <div class="bubble person-b">
+        <div class="avatar">YOU</div>
+        <div class="bubble-content">
+          <div style="font-size: 0.8rem; color: var(--gold); font-weight: bold;">Aapka Jawab:</div>
+          <div style="font-size: 1.05rem; font-weight: 700; margin-top: 2px;">Selamat pagi! Nama saya Rahul. Nama Anda siapa?</div>
+          <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ सलामात पागी! नामा साया राहुल. नामा आन्दा सियापा? ]</div>
+          <div style="font-size: 0.82rem; color: var(--text-dim); margin-top: 2px;">Subah bakhair! Mera naam Rahul hai. Aapka naam kya hai?</div>
+        </div>
+        <button class="btn-play" style="width: 38px; height: 38px;" onclick="playAudio('/native-audio/dialog_2.mp3')">🔊</button>
+      </div>
+
+      <!-- D3 -->
+      <div class="bubble person-a">
+        <div class="avatar">IND</div>
+        <div class="bubble-content">
+          <div style="font-size: 0.8rem; color: var(--accent); font-weight: bold;">Budi:</div>
+          <div style="font-size: 1.05rem; font-weight: 700; margin-top: 2px;">Nama saya Budi. Anda dari mana?</div>
+          <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ नामा साया बुदी. आन्दा दारी माना? ]</div>
+          <div style="font-size: 0.82rem; color: var(--text-dim); margin-top: 2px;">Mera naam Budi hai. Aap kahan se aaye hain?</div>
+        </div>
+        <button class="btn-play" style="width: 38px; height: 38px;" onclick="playAudio('/native-audio/dialog_3.mp3')">🔊</button>
+      </div>
+
+      <!-- D4 -->
+      <div class="bubble person-b">
+        <div class="avatar">YOU</div>
+        <div class="bubble-content">
+          <div style="font-size: 0.8rem; color: var(--gold); font-weight: bold;">Aapka Jawab:</div>
+          <div style="font-size: 1.05rem; font-weight: 700; margin-top: 2px;">Saya dari India. Senang bertemu dengan Anda!</div>
+          <div class="hindi devanagari" style="color: var(--gold); font-size: 0.95rem;">[ साया दारी इंडिया. सनांग बरतेमु दन्गान आन्दा! ]</div>
+          <div style="font-size: 0.82rem; color: var(--text-dim); margin-top: 2px;">Main India se hoon. Aapse milkar bahut khushi hui!</div>
+        </div>
+        <button class="btn-play" style="width: 38px; height: 38px;" onclick="playAudio('/native-audio/dialog_4.mp3')">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Step 3: DLI Military Audio & Study Material Integration -->
+  <div class="step-section">
+    <div class="step-header">
+      <h3><span>📁 Step 3: Official DLI Military Course & PDF Vault</span></h3>
+      <span class="step-time">⏱️ 10 Minutes Listening Drill</span>
+    </div>
+    <p style="color: var(--text-dim); font-size: 0.88rem;">
+      Defense Language Institute (DLI) ka Lesson 1 track aur Peace Corps Buku 1 ka pehla chapter:
+    </p>
+
+    <div class="vault-resources">
+      <!-- DLI Audio -->
+      <div class="res-card">
+        <h4>🎧 DLI Student Track 1 (Lesson 1 Drill)</h4>
+        <p>US Military official speed audio for Lesson 1.</p>
+        <audio controls preload="metadata">
+          <source src="/dli-audio/DLI%20Indonesian%20-%20Track%201.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <!-- DLI Lesson 1 PDF -->
+      <div class="res-card">
+        <h4>📖 DLI Lesson 1 Student Manual (PDF)</h4>
+        <p>Lesson 1 Module text & grammar-free exercises.</p>
+        <a class="res-btn" href="/pdf/DLI_Course/Student_Manuals/PDFs/DLI Indonesian - M1L1.pdf" target="_blank">
+          📄 Open M1L1 PDF
+        </a>
+      </div>
+
+      <!-- Peace Corps Buku 1 -->
+      <div class="res-card">
+        <h4>📗 Peace Corps Buku 1 (Conversations)</h4>
+        <p>Complete Peace Corps Indonesia manual.</p>
+        <a class="res-btn" href="/pdf/Peace_Corps/Peace_Corps_Buku_1.pdf" target="_blank">
+          📄 Open Buku 1 PDF
+        </a>
+      </div>
+
+      <!-- Hello Indonesia Pronunciation -->
+      <div class="res-card">
+        <h4>📘 Master Pronunciation Guide</h4>
+        <p>Quick reference guide for Indonesian sounds.</p>
+        <a class="res-btn" href="/pdf/Hello_Indonesia/Pronunciation.pdf" target="_blank">
+          📄 Open Pronunciation PDF
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Audio Player Element -->
+<audio id="masterAudio" preload="auto"></audio>
+
+<div class="bottom-bar">
+  <div class="bar-info">
+    <span>✅ <b>Day 1 Milestone:</b> 7 Core Phrases + 1 Dialogue + DLI Track 1</span>
+  </div>
+  <button class="btn-next-day" onclick="alert('Day 1 Mastered! Kal Day 2: Directions & Navigation open hoga.')">
+    Day 1 Completed ✔
+  </button>
+</div>
+
+<script>
+const player = document.getElementById('masterAudio');
+
+function playAudio(src) {
+  player.src = src;
+  player.currentTime = 0;
+  player.play().catch(e => console.log('Playback error:', e));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "indonesian-learning-vault",
+  "version": "1.0.0",
+  "description": "30-Day Indonesian Immersion & Pimsleur Official Practice Suite PWA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "verify:manifest": "node --test tests/verify_manifest.test.js",
+    "verify:routes": "node --test tests/verify_routes.test.js",
+    "verify:html": "node --test tests/verify_html.test.js"
+  },
+  "dependencies": {
+    "anki-apkg-export": "^5.0.0",
+    "archiver": "^8.0.0",
+    "pdf-parse": "^2.4.5",
+    "sql.js": "^1.17.0"
+  }
+}

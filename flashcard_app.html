@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇮🇩 Indonesian Spy Trainer - Day 1 CIA Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090d16;
+    --card: #131c2e;
+    --card-border: #1e293b;
+    --accent: #38bdf8;
+    --gold: #f59e0b;
+    --emerald: #10b981;
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .hindi, .devanagari {
+    font-family: 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif !important;
+  }
+  .app-container {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .badge {
+    background: #059669;
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Flashcard Arena */
+  .flashcard-wrapper {
+    perspective: 1000px;
+    margin: 10px 0;
+  }
+  .flashcard {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    min-height: 290px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .flashcard:hover {
+    border-color: var(--accent);
+  }
+  .card-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+  .card-main {
+    margin: 20px 0;
+  }
+  .indo-word {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .hindi-pron {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+    background: rgba(245, 158, 11, 0.12);
+    padding: 6px 16px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+  .meaning {
+    font-size: 1.15rem;
+    color: #e2e8f0;
+    margin-top: 10px;
+  }
+  .hinglish-meaning {
+    font-size: 0.95rem;
+    color: var(--emerald);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .tactical-hint {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    background: #0b121e;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent);
+    margin-top: 10px;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* Audio & Controls */
+  .controls {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .btn-audio {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+    transition: transform 0.1s;
+  }
+  .btn-audio:active { transform: scale(0.95); }
+
+  .nav-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-btn:hover { background: #334155; }
+
+  /* Bottom DLI Audio Vault Track Player */
+  .dli-player {
+    background: #0e1726;
+    border: 1px dashed #38bdf8;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+  .dli-player h4 { color: var(--accent); font-size: 0.95rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  audio { width: 100%; border-radius: 8px; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <div>
+      <h2 style="font-size: 1.2rem; color: var(--accent);">⚡ CIA Spy Drill: Bahasa Indonesia</h2>
+      <div style="font-size: 0.8rem; color: var(--text-dim);">Studio-Quality Native Indonesian Voice Engine</div>
+    </div>
+    <span class="badge">NATIVE INDO AUDIO</span>
+  </header>
+
+  <!-- Active Card Display -->
+  <div class="flashcard-wrapper">
+    <div class="flashcard" id="cardElement" onclick="playCurrentAudio()">
+      <div class="card-top">
+        <span id="cardProgress">Card 1 of 8</span>
+        <span>Tap card or press 🔊 to Listen</span>
+      </div>
+
+      <div class="card-main">
+        <div class="indo-word" id="indoWord">Selamat pagi</div>
+        <div class="hindi-pron devanagari" id="hindiPron">[ सलामात पागी ]</div>
+        <div class="meaning" id="engMeaning">Good morning (शुभ प्रभात)</div>
+        <div class="hinglish-meaning" id="hinglishMeaning">Subah ki namaste</div>
+      </div>
+
+      <div class="tactical-hint" id="tacticalHint">
+        📌 <b>Spy Memory Hook:</b> 'Selamat' Sanskrit 'Salamat/Salvation' jaisa hai. Har greeting me 'Selamat' hi lagta hai!
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation & Speak Button -->
+  <div class="controls">
+    <button class="nav-btn" onclick="prevCard()">◀ Back</button>
+    <button class="btn-audio" onclick="playCurrentAudio()">
+      <span>🔊 Real Native Voice</span>
+    </button>
+    <button class="nav-btn" onclick="nextCard()">Next ▶</button>
+  </div>
+
+  <!-- Hidden dedicated audio element for instant playback -->
+  <audio id="nativeAudioPlayer" preload="auto"></audio>
+
+  <!-- DLI Military Master Audio Integration -->
+  <div class="dli-player">
+    <h4>🎧 Official DLI Military Course Track 1 (Lesson 1 Audio):</h4>
+    <audio controls preload="metadata">
+      <source src="/dli-audio/DLI%20Indonesian%20-%20Track%201.mp3" type="audio/mpeg">
+      Your browser does not support audio element.
+    </audio>
+    <div style="font-size: 0.76rem; color: var(--text-dim); margin-top: 6px;">
+      ✅ Streaming directly from local vault: <code>C:\Users\captc\Indonesian_Learning_Vault\DLI_Course\</code>
+    </div>
+  </div>
+</div>
+
+<script>
+const day1Cards = [
+  {
+    id: "Selamat pagi",
+    hi: "सलामात पागी",
+    en: "Good morning (शुभ प्रभात)",
+    hinglish: "Subah ka namaste",
+    tip: "G = हमेशा 'ग' (Gunung = पहाड़). Pagi = सुबह.",
+    audio: "/native-audio/selamat_pagi.mp3"
+  },
+  {
+    id: "Nama saya...",
+    hi: "नामा साया...",
+    en: "My name is... (मेरा नाम ... है)",
+    hinglish: "Mera naam ... hai",
+    tip: "Nama bilkul Sanskrit/Hindi जैसा 'नाम' hai. Saya = मैं/मेरा.",
+    audio: "/native-audio/nama_saya.mp3"
+  },
+  {
+    id: "Apa kabar?",
+    hi: "आपा काबार?",
+    en: "How are you? (आप कैसे हैं?)",
+    hinglish: "Kya haal chal hai?",
+    tip: "Kabar = 'ख़बर' (Arabic/Hindi connection). Apa kabar = क्या खबर/हालचाल!",
+    audio: "/native-audio/apa_kabar.mp3"
+  },
+  {
+    id: "Kabar baik",
+    hi: "काबार बाइक",
+    en: "I am fine / Good news (सब बढ़िया है)",
+    hinglish: "Sab badhiya / mast",
+    tip: "Baik = अच्छा/बढ़िया. Kabar baik = अच्छी खबर.",
+    audio: "/native-audio/kabar_baik.mp3"
+  },
+  {
+    id: "Saya dari India",
+    hi: "साया दारी इंडिया",
+    en: "I am from India (मैं भारत से हूँ)",
+    hinglish: "Main India se hoon",
+    tip: "Dari = 'से' (From). 'India' ko Indonesian me 'इन-दिया' bolte hain.",
+    audio: "/native-audio/saya_dari_india.mp3"
+  },
+  {
+    id: "Saya mau air",
+    hi: "साया माउ आइर",
+    en: "I want water (मुझे पानी चाहिए)",
+    hinglish: "Mujhe paani chahiye",
+    tip: "MAU = सबसे जादुई शब्द! 'Saya mau [kuch bhi]' = मुझे यह चाहिए.",
+    audio: "/native-audio/saya_mau_air.mp3"
+  },
+  {
+    id: "Terima kasih",
+    hi: "तरीमा कासीह",
+    en: "Thank you (धन्यवाद)",
+    hinglish: "Dhanyawaad / Shukriya",
+    tip: "Terima = Receive karna, Kasih = Pyaar. Pyaar accept karna = Thanks!",
+    audio: "/native-audio/terima_kasih.mp3"
+  },
+  {
+    id: "Sama-sama",
+    hi: "समा-समा",
+    en: "You are welcome (आपका स्वागत है)",
+    hinglish: "Koi baat nahi / Welcome",
+    tip: "Sama Sanskrit word hai (Equal / Same-to-same). Bilkul Hindi जैसा!",
+    audio: "/native-audio/sama_sama.mp3"
+  }
+];
+
+let curIdx = 0;
+const audioPlayer = document.getElementById('nativeAudioPlayer');
+
+function updateCard() {
+  const card = day1Cards[curIdx];
+  document.getElementById('cardProgress').innerText = `Card ${curIdx + 1} of ${day1Cards.length}`;
+  document.getElementById('indoWord').innerText = card.id;
+  document.getElementById('hindiPron').innerText = `[ ${card.hi} ]`;
+  document.getElementById('engMeaning').innerText = card.en;
+  document.getElementById('hinglishMeaning').innerText = card.hinglish;
+  document.getElementById('tacticalHint').innerHTML = `📌 <b>Spy Memory Hook:</b> ${card.tip}`;
+  
+  audioPlayer.src = card.audio;
+}
+
+function nextCard() {
+  curIdx = (curIdx + 1) % day1Cards.length;
+  updateCard();
+  playCurrentAudio();
+}
+
+function prevCard() {
+  curIdx = (curIdx - 1 + day1Cards.length) % day1Cards.length;
+  updateCard();
+  playCurrentAudio();
+}
+
+function playCurrentAudio() {
+  const card = day1Cards[curIdx];
+  audioPlayer.src = card.audio;
+  audioPlayer.currentTime = 0;
+  audioPlayer.play().catch(e => console.log('Audio playback waiting for user action:', e));
+}
+
+// Initial render
+updateCard();
+</script>
+</body>
+</html>
